@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新生兒死亡率管理系統｜SDG 3.2.2</title><link rel="stylesheet" href="/style.css"></head><body>
+<header class="hero"><h1>新生兒死亡率管理系統</h1><p>WHO 官方估計值（SDG 3.2.2）：每 1,000 名活產中，出生後 28 天內死亡的人數</p></header>
+<main class="wrap">
+<aside class="panel side"><h2>查詢條件</h2>
+<label class="t" for="dd">國家／地區</label>
+<div class="dd" id="ddw"><button class="btn dbtn" id="dd" aria-haspopup="true" aria-expanded="false"><span id="ddt">選擇地區</span><span>▾</span></button>
+<div class="ddp" id="ddp" hidden><input id="q" type="search" placeholder="搜尋國家／地區" aria-label="搜尋國家／地區"><div class="clist" id="clist"></div>
+<div class="row"><button class="btn" id="all">全選</button><button class="btn" id="none">清除</button></div></div></div>
+<label class="t">年份範圍</label><div class="range"><select id="from" aria-label="起始年份"></select><select id="to" aria-label="結束年份"></select></div>
+<p class="note" id="status" aria-live="polite">載入中…</p></aside>
+<section class="panel"><div class="tabs" role="tablist"><button class="btn" role="tab" data-tab="chart" aria-selected="true">趨勢圖</button><button class="btn" role="tab" data-tab="rank" aria-selected="false">單年排名</button><button class="btn" role="tab" data-tab="table" aria-selected="false">資料表</button><button class="btn" role="tab" data-tab="recommendations" aria-selected="false">改善方向</button><span class="sp"></span><button class="btn" id="csv">下載 CSV</button></div>
+<div class="body" id="view"><div class="empty">載入中…</div></div></section>
+</main>
+<script src="/app.js"></script>
+</body></html>

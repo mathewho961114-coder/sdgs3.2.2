@@ -1,0 +1,110 @@
+[
+  {
+    "id": "birth-readiness",
+    "order": 10,
+    "category": "出生即刻照護",
+    "title": "讓每個接生點都能提供安全分娩與必要時的復甦",
+    "summary": "確保每次分娩都有受訓人員、清楚分工，以及可立即使用的基本新生兒照護與復甦設備。",
+    "keywords": ["熟練接生人員", "出生窒息", "新生兒復甦", "袋瓣罩", "緊急轉診"],
+    "actions": [
+      "盤點助產與接生人員在各班別的覆蓋情形，定期練習辨識呼吸異常及基本新生兒復甦。",
+      "在每個分娩點建立復甦設備檢查表，確認設備隨時可用，並讓照護人員熟悉升級轉診流程。",
+      "檢視分娩照護品質與母嬰安全事件，將改善事項回饋到人力安排、訓練和設備補充。"
+    ],
+    "indicators": ["各班別具新生兒復甦能力的人員覆蓋率", "分娩點復甦設備可用率", "需要進階照護的新生兒及時轉診比例"],
+    "sources": [
+      {"title": "WHO：Essential newborn care", "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"},
+      {"title": "WHO：Newborn interventions handbook", "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/handbooks/programme-manager-s-handbook-mncah/recommendations-on-interventions-along-life-course/newborn"}
+    ]
+  },
+  {
+    "id": "warmth-and-feeding",
+    "order": 20,
+    "category": "保暖與餵養",
+    "title": "把保暖、肌膚接觸和母乳支持列入常規照護",
+    "summary": "在出生後即刻照護與住院期間支持新生兒維持體溫，並協助及早開始母乳餵養。",
+    "keywords": ["低體溫", "肌膚接觸", "延遲斷臍", "早期母乳", "純母乳餵養"],
+    "actions": [
+      "依 WHO 與國家指引落實擦乾、保暖、母嬰肌膚接觸及適當的臍帶照護。",
+      "協助在出生後儘早開始母乳餵養；母嬰暫時無法直接哺餵時，提供擠乳與安全餵食支持。",
+      "確認產房與產後區有保暖設備、母嬰同室安排及可提供餵養諮詢的人員。"
+    ],
+    "indicators": ["出生後一小時內開始母乳餵養比例", "產房與產後區保暖設備可用率", "產後照護中記錄體溫與餵養評估的比例"],
+    "sources": [
+      {"title": "WHO：Essential newborn care", "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"},
+      {"title": "WHO：Newborns—reducing mortality", "url": "https://www.who.int/news-room/fact-sheets/detail/newborns-reducing-mortality"}
+    ]
+  },
+  {
+    "id": "preterm-small-newborns",
+    "order": 30,
+    "category": "早產與低出生體重",
+    "title": "強化早產兒與低出生體重新生兒的照護連續性",
+    "summary": "及早辨識小型或患病新生兒，依需要提供袋鼠式照護、餵食支持、呼吸照護與適當層級轉診。",
+    "keywords": ["早產", "低出生體重", "袋鼠式照護", "餵食困難", "呼吸窘迫", "CPAP"],
+    "actions": [
+      "記錄出生體重與胎齡，建立小型或患病新生兒的分級照護和轉診流程。",
+      "依 WHO 指引為早產或低出生體重兒提供袋鼠式照護、母乳餵養支持與體溫監測。",
+      "盤點氧氣、呼吸支持、餵食、感染防治和高層級轉診服務是否能配合當地需求。"
+    ],
+    "indicators": ["早產或低出生體重兒接受袋鼠式照護比例", "小型或患病新生兒適時轉診比例", "早產與低出生體重分層後的新生兒存活情形"],
+    "sources": [
+      {"title": "WHO：Care of the preterm or low-birth-weight infant", "url": "https://www.who.int/publications/i/item/9789240058262"},
+      {"title": "WHO：Newborn interventions handbook", "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/handbooks/programme-manager-s-handbook-mncah/recommendations-on-interventions-along-life-course/newborn"}
+    ]
+  },
+  {
+    "id": "infection-and-danger-signs",
+    "order": 40,
+    "category": "感染預防與早期辨識",
+    "title": "降低照護感染風險並縮短危險徵象的處置延遲",
+    "summary": "將手部衛生、清潔臍帶照護、感染徵象評估及適時轉介納入產房、病房與家庭照護。",
+    "keywords": ["新生兒感染", "敗血症", "臍帶照護", "手部衛生", "危險徵象", "及時轉診"],
+    "actions": [
+      "依國家與 WHO 指引落實手部衛生、環境清潔及衛生臍帶照護。",
+      "訓練醫療人員與照顧者辨識餵食不佳、呼吸異常、活動力下降、體溫異常等危險徵象。",
+      "確保疑似感染的新生兒能迅速接受臨床評估、依規範處置及必要的進階照護轉診。"
+    ],
+    "indicators": ["新生兒照護區手部衛生遵從率", "產後接觸中完成感染與危險徵象評估比例", "疑似嚴重感染個案從辨識到評估／轉診的時間"],
+    "sources": [
+      {"title": "WHO：Essential newborn care", "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"},
+      {"title": "WHO：Caring for a newborn", "url": "https://www.who.int/tools/your-life-your-health/life-phase/newborns-and-children-under-5-years/caring-for-newborns"}
+    ]
+  },
+  {
+    "id": "early-postnatal-follow-up",
+    "order": 50,
+    "category": "產後追蹤與轉診",
+    "title": "確保家庭在出院後仍能及時接觸新生兒照護",
+    "summary": "安排出生後早期接觸，提供餵養與健康評估，並讓家庭知道危險徵象及可使用的求助途徑。",
+    "keywords": ["產後訪視", "24 小時", "48–72 小時", "居家訪視", "出院追蹤", "轉診可近性"],
+    "actions": [
+      "依 WHO 建議安排出生後 24 小時內的首次產後照護接觸，以及 48–72 小時和 7–14 天的後續接觸。",
+      "依家庭交通、距離和服務可近性，評估使用門診、社區或居家訪視銜接照護。",
+      "在出院前教導照顧者危險徵象、返診時程、聯絡方式與緊急轉診路徑。"
+    ],
+    "indicators": ["新生兒於出生後 24 小時內接受首次產後接觸比例", "48–72 小時及 7–14 天追蹤完成率", "不同地區／群體的產後接觸與轉診完成率"],
+    "sources": [
+      {"title": "WHO：Maternal and newborn care for a positive postnatal experience", "url": "https://iris.who.int/bitstream/handle/10665/352658/9789240045989eng.pdf?sequence=1"},
+      {"title": "WHO：Newborn interventions handbook", "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/handbooks/programme-manager-s-handbook-mncah/recommendations-on-interventions-along-life-course/newborn"}
+    ]
+  },
+  {
+    "id": "quality-and-data",
+    "order": 60,
+    "category": "照護品質與資料改善",
+    "title": "用死亡檢討和分層資料決定當地優先行動",
+    "summary": "新生兒死亡率是結果指標；搭配個案檢討、死因分類與服務覆蓋資料，才能找出可改善的在地環節。",
+    "keywords": ["新生兒死亡檢討", "死因分類", "資料品質", "服務覆蓋", "健康不平等", "品質改善"],
+    "actions": [
+      "對新生兒死亡個案進行尊重家屬且不究責的檢討，記錄可避免因素、照護延遲與可執行的改善事項。",
+      "把死亡率與死因、胎齡、出生體重、分娩地點、照護覆蓋和地區等資料並列分析。",
+      "每次檢討後指定負責人與期限，追蹤改善措施是否落實及相關品質指標是否變化。"
+    ],
+    "indicators": ["完成新生兒死亡個案檢討比例", "死亡登記與死因資料完整率", "按胎齡／出生體重／地區分層的死亡率及照護覆蓋趨勢"],
+    "sources": [
+      {"title": "WHO：Measuring and monitoring quality of care", "url": "https://www.who.int/publications/i/item/9789240105737"},
+      {"title": "WHO：Newborns—reducing mortality", "url": "https://www.who.int/news-room/fact-sheets/detail/newborns-reducing-mortality"}
+    ]
+  }
+]
