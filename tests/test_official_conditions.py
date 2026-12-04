@@ -94,7 +94,7 @@ class OfficialSnapshotIntegrationTests(unittest.TestCase):
         response = server.api_recommendations({"code": ["AUS"], "year": ["2021"]})
         first = response["recommendations"][0]
         self.assertNotIn("機構分娩的 WHO 國家指標待查", first["generated_sentence"])
-        self.assertIn("官方條件資料", first["generated_sentence"])
+        self.assertIn("官方資料", first["generated_sentence"])
 
 
 if __name__ == "__main__":

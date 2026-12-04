@@ -12,6 +12,7 @@ from recommendations import database_path, get_country_indicators
 BASE = Path(__file__).resolve().parent
 BANK_FILE = BASE / "keyword_bank_seed.json"
 OBSERVATIONS_FILE = BASE / "condition_observations_seed.json"
+BINARY_ANSWERS_FILE = BASE / "binary_answers_seed.json"
 
 
 def _number(value):
@@ -66,6 +67,7 @@ def seed_question_bank(connection):
     """Refresh the question tables in the caller's startup transaction."""
     bank = json.loads(BANK_FILE.read_text(encoding="utf-8"))
     records = json.loads(OBSERVATIONS_FILE.read_text(encoding="utf-8"))["records"]
+    answers = json.loads(BINARY_ANSWERS_FILE.read_text(encoding="utf-8"))["records"]
     topic_ids, question_ids, metric_ids = set(), set(), set()
     for topic in bank["topics"]:
         if topic["id"] in topic_ids or not topic["questions"]:
@@ -86,12 +88,26 @@ def seed_question_bank(connection):
     if not all(_source_url(source["url"]) for source in bank["sources"].values()):
         raise ValueError("題庫指引來源必須為 HTTPS")
     validate_observations(records, bank)
+    seen_answers = set()
+    for answer in answers:
+        key = (answer.get("country_code"), answer.get("question_id"), answer.get("year"))
+        country, question_id, year = key
+        if (not isinstance(country, str) or len(country) != 3 or not country.isascii()
+                or not country.isalpha() or not country.isupper() or question_id not in question_ids
+                or type(year) is not int or not 1 <= year <= 9999
+                or type(answer.get("answer")) is not bool
+                or not isinstance(answer.get("evidence"), str) or not answer["evidence"].strip()
+                or not isinstance(answer.get("source_title"), str) or not answer["source_title"].strip()
+                or not _source_url(answer.get("source_url")) or key in seen_answers):
+            raise ValueError("是非答案須具有唯一國家、題目、年份、布林值、佐證與 HTTPS 來源")
+        seen_answers.add(key)
     connection.execute("CREATE TABLE IF NOT EXISTS question_bank_config (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
     connection.execute("CREATE TABLE IF NOT EXISTS question_bank_topics (id TEXT PRIMARY KEY, display_order INTEGER NOT NULL, payload TEXT NOT NULL)")
+    connection.execute("CREATE TABLE IF NOT EXISTS binary_answers (country_code TEXT NOT NULL, question_id TEXT NOT NULL, year INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY (country_code, question_id, year))")
     connection.execute("""CREATE TABLE IF NOT EXISTS condition_observations (
         country_code TEXT NOT NULL, metric_id TEXT NOT NULL, observed_year INTEGER NOT NULL,
         payload TEXT NOT NULL, PRIMARY KEY (country_code, metric_id, observed_year))""")
-    for table in ("question_bank_config", "question_bank_topics", "condition_observations"):
+    for table in ("question_bank_config", "question_bank_topics", "condition_observations", "binary_answers"):
         connection.execute("DELETE FROM " + table)
     metadata = {key: value for key, value in bank.items() if key != "topics"}
     connection.execute("INSERT INTO question_bank_config VALUES (1, ?)", (json.dumps(metadata, ensure_ascii=False),))
@@ -100,6 +116,9 @@ def seed_question_bank(connection):
     ])
     connection.executemany("INSERT INTO condition_observations VALUES (?, ?, ?, ?)", [
         (row["country_code"], row["metric_id"], row["year"], json.dumps(row, ensure_ascii=False)) for row in records
+    ])
+    connection.executemany("INSERT INTO binary_answers VALUES (?, ?, ?, ?)", [
+        (row["country_code"], row["question_id"], row["year"], json.dumps(row, ensure_ascii=False)) for row in answers
     ])
 
 
@@ -131,13 +150,17 @@ def classify_rate(rate, bands):
     return None
 
 
-def evaluate_question(question, observations, country, year, lead):
+def evaluate_question(question, observations, country, year, lead, binary_answer=None):
     result = dict(question)
     result["observation"] = None
     if not country or year is None:
         result.update(status="unselected", status_label="未選擇", sentence="選擇國家與年份後配對本題；目前可先瀏覽查核內容。")
         return result
     prefix = f"{country}於{year}年，建議{lead}：{question['prompt']}"
+    if binary_answer and binary_answer.get("year") == year and type(binary_answer.get("answer")) is bool:
+        answer = binary_answer["answer"]
+        result.update(status="answer_yes" if answer else "answer_no", status_label="是" if answer else "否", binary_answer=binary_answer, sentence=prefix + ("是。" if answer else "否。") + binary_answer["evidence"])
+        return result
     if not observations:
         result.update(status="pending", status_label="待查", sentence=prefix + question["pending"])
         return result
@@ -175,9 +198,11 @@ def build_question_bank(country=None, code=None, year=None, rate=None, interval=
     else:
         context = f"{country}於{year}年的死亡率待查，尚不配對死亡率區間；各項條件仍按其實際資料年份查核。"
     observations = []
+    answers_by_question = {}
     if code:
         with closing(sqlite3.connect(database_path())) as connection:
             observations = [json.loads(row[0]) for row in connection.execute("SELECT payload FROM condition_observations WHERE country_code=?", (code,))]
+            answers_by_question = {row[0]: json.loads(row[1]) for row in connection.execute("SELECT question_id, payload FROM binary_answers WHERE country_code=? AND year=?", (code, year))}
         # Adapt only the existing, verified skilled-birth-attendance series.
         for row in get_country_indicators(code):
             if row["indicator_id"] != "1772666MDG_0000000025":
@@ -211,7 +236,7 @@ def build_question_bank(country=None, code=None, year=None, rate=None, interval=
         evaluated = dict(topic)
         evaluated["sources"] = [bank["sources"][key] for key in topic["source_ids"]]
         evaluated["questions"] = [evaluate_question(
-            question, [row for row in observations if row["metric_id"] == question["metric"]["id"]], country, year, lead
+            question, [row for row in observations if row["metric_id"] == question["metric"]["id"]], country, year, lead, answers_by_question.get(question["id"])
         ) for question in topic["questions"]]
         topics.append(evaluated)
     if band:

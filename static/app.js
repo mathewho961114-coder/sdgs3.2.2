@@ -45,7 +45,7 @@ function drawList() {
 async function render() {
   const my = ++token;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
-  document.querySelector('.wrap').classList.toggle('recommendations-mode', state.tab === 'recommendations');
+  document.querySelector('.wrap').classList.toggle('recommendations-mode', state.tab === 'recommendations' || state.tab === 'official');
   const view = $('view');
   if ((state.tab === 'chart' || state.tab === 'table') && !state.sel.size) {
     view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的地區。</div>';
@@ -53,7 +53,7 @@ async function render() {
   }
   try {
     let html, after = () => {};
-    if (state.tab === 'recommendations') {
+    if (state.tab === 'recommendations' || state.tab === 'official') {
       view.innerHTML = '<div class="empty" role="status">正在載入所選國家／年份的改善方向…</div>';
       markRecommendationContextLoading();
       const url = state.recCode && state.recYear
@@ -61,8 +61,8 @@ async function render() {
         : '/api/recommendations';
       const d = await getJSON(url);
       if (my !== token) return;
-      view.innerHTML = recommendationsHTML(d);
-      bindRecommendationEvents(d);
+      view.innerHTML = state.tab === 'official' ? officialConditionsHTML(d.question_bank) : recommendationsHTML(d);
+      if (state.tab === 'recommendations') bindRecommendationEvents(d);
       updateRecommendationContext(d);
       return;
     } else if (state.tab === 'chart') {
@@ -82,7 +82,7 @@ async function render() {
     after();
   } catch (e) {
     if (my === token) {
-      if (state.tab === 'recommendations' && $('rec-source-note')) {
+      if ((state.tab === 'recommendations' || state.tab === 'official') && $('rec-source-note')) {
         $('rec-rate').textContent = '—';
         $('rec-ci').textContent = '目前無法讀取所選年份';
         $('rec-target').textContent = 'SDG 2030 參考值：12 / 1,000';
@@ -239,7 +239,7 @@ function recommendationEvidenceHTML(evidence) {
         ? `<p class="evidence-value"><strong>${escapeHTML(observation.indicator_name)}：</strong>${escapeHTML(observation.value)}${escapeHTML(observation.unit)} <span>（${escapeHTML(observation.observed_year)}）</span></p>`
         : '';
       const source = observation
-        ? `<p class="evidence-source"><a href="${escapeHTML(observation.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(observation.source_title)}</a> · 快照 ${escapeHTML(observation.retrieved_at)}</p>`
+        ? `<p class="evidence-source"><a href="${escapeHTML(observation.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(observation.source_title)}</a></p>`
         : '';
       const definition = observation
         ? `<details><summary>指標定義與限制</summary><p>${escapeHTML(observation.definition)}</p></details>`
@@ -261,14 +261,14 @@ function evidenceSummaryHTML(data) {
     ? `目前選擇：${escapeHTML(data.country.name)}・${escapeHTML(data.year)}。只有觀測年份相同才標示「同年資料支持」；其他年份會標示實際資料年。`
     : '選擇國家與年份後，系統會配對 WHO 可取得的國家指標；資料缺漏會標示「待查」，不會當作照護不足。';
   const source = snapshot
-    ? `<p class="evidence-snapshot">資料快照：${escapeHTML(snapshot.snapshot_date)} · ${escapeHTML(snapshot.record_count)} 筆觀測／${escapeHTML(snapshot.country_count)} 個國家 · <a href="${escapeHTML(snapshot.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(snapshot.source_title)}</a></p>`
+    ? `<p class="evidence-snapshot">${escapeHTML(snapshot.record_count)} 筆觀測／${escapeHTML(snapshot.country_count)} 個國家 · <a href="${escapeHTML(snapshot.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(snapshot.source_title)}</a></p>`
     : '';
   return `<section class="rec-context" aria-live="polite">
     <h3>WHO 國家／年份指標情境</h3>
     <p>${selectionText}</p>
     <div class="dimension-statuses">${badges}</div>
     ${source}
-    <p class="note">此處摘要使用接生覆蓋資料；醫療機構衛生、產後照護與其他指標請見上方「已補入的官方條件資料」。國家層級數值不能單獨判斷死亡原因。</p>
+    <p class="note">此處摘要使用接生覆蓋資料；醫療機構衛生、產後照護與其他指標請見「官方資料」分頁。國家層級數值不能單獨判斷死亡原因。</p>
   </section>`;
 }
 
@@ -343,11 +343,12 @@ function bankResultsHTML(bank) {
           <div class="rec-keywords">${topic.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
           <ol class="bank-questions">${topic.questions.map(question => {
             const observation = question.observation;
-            const statusClass = question.status === 'same_year_gap' ? 'coverage-gap'
-              : question.status === 'same_year_met' ? 'same-year' : evidenceStatusClass(question.status);
+            const statusClass = question.status === 'same_year_gap' || question.status === 'answer_no' ? 'coverage-gap'
+              : question.status === 'same_year_met' || question.status === 'answer_yes' ? 'same-year' : evidenceStatusClass(question.status);
             return `<li>
               <div class="bank-question-heading"><h4>${escapeHTML(question.prompt)}</h4><span class="evidence-badge ${statusClass}">${escapeHTML(question.status_label)}</span></div>
               <p class="bank-sentence">${escapeHTML(question.sentence)}</p>
+              ${question.binary_answer ? `<p class="bank-observation">答案來源：<a href="${escapeHTML(question.binary_answer.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(question.binary_answer.source_title)}</a>（${escapeHTML(question.binary_answer.year)}）</p>` : ''}
               <div class="rec-keywords" aria-label="本題關鍵詞">${question.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
               ${observation ? `<p class="bank-observation">${observation.data_kind === 'official_estimate' ? '官方估計值' : observation.data_kind === 'survey' ? '調查期資料值' : '資料值'}：${escapeHTML(observation.value)}${escapeHTML(observation.unit)}（${escapeHTML(observation.year)}） · <a href="${escapeHTML(observation.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(observation.source_title)}</a></p>` : ''}
               <details class="bank-rule"><summary>所需資料與條件改善行動</summary>
@@ -370,10 +371,10 @@ function officialConditionsHTML(bank) {
   const coverage = bank.data_coverage || {};
   const indicators = bank.context_indicators || [];
   const coverageText = coverage.record_count
-    ? `本次收錄 ${coverage.country_count} 個國家／地區、${coverage.indicator_count} 項指標，共 ${coverage.record_count} 筆資料（${coverage.snapshot_date}）。`
+    ? `本次收錄 ${coverage.country_count} 個國家／地區、${coverage.indicator_count} 項指標，共 ${coverage.record_count} 筆資料。`
     : '';
-  return `<section class="official-conditions" aria-label="已補入的官方條件資料">
-    <h4>已補入的官方條件資料</h4><p>${escapeHTML(coverageText)}</p>
+  return `<section class="official-conditions" aria-label="官方資料">
+    <h4>官方資料</h4><p>${escapeHTML(coverageText)}</p>
     <p class="note">每國每年可取得的指標不同；調查年可能涵蓋前幾年的出生個案，官方估計年也不等於當年實地調查。出生體重與早產比例為出生結果資料，未拿來作100%服務覆蓋比較。</p>
     ${!indicators.length ? '<p>選擇國家與年份後，顯示已收錄的指標與實際資料年。</p>' : `<p class="note">所選國家／地區共收錄 ${bank.country_data_count} 筆；下列每項配對所選年，無同年資料時列出最近資料年。</p>
       <div class="official-indicator-grid">${indicators.map(item => `<article class="official-indicator">
@@ -416,13 +417,12 @@ function recommendationsHTML(data) {
 
   return `<section class="rec-results">
       <div class="rec-intro"><h2>建議改善方向</h2><p>${escapeHTML(data.notice)}</p></div>
-      ${questionBankHTML(data.question_bank)}
-      ${evidenceSummaryHTML(data)}
-      ${sentenceAndSdgHTML(data)}
       <label class="t" for="rec-search">搜尋關鍵詞</label>
       <input id="rec-search" type="search" value="${escapeHTML(state.recQuery)}" placeholder="例如：早產、感染、產後訪視" aria-label="搜尋改善方向與關鍵詞">
       <p class="rec-count" id="rec-count" aria-live="polite">${countText}</p>
       <div class="rec-list" id="rec-list">${recommendationCards(data.recommendations, state.recQuery)}</div>
+      ${evidenceSummaryHTML(data)}
+      ${sentenceAndSdgHTML(data)}
       <p class="note">本頁提供政策與服務改善方向，不是臨床診斷或個別醫療建議。實際優先次序應依當地死因與照護覆蓋資料決定。</p>
     </section>`;
 }
@@ -507,11 +507,11 @@ function bindRecommendationSelectionEvents() {
 
 function bindRecommendationEvents(data) {
   bindRecommendationSelectionEvents();
-  $('bank-search').oninput = event => {
+  if ($('bank-search')) $('bank-search').oninput = event => {
     state.bankQuery = event.target.value;
     $('bank-results').innerHTML = bankResultsHTML(data.question_bank);
   };
-  $('bank-topic').onchange = event => {
+  if ($('bank-topic')) $('bank-topic').onchange = event => {
     state.bankTopic = event.target.value;
     $('bank-results').innerHTML = bankResultsHTML(data.question_bank);
   };
