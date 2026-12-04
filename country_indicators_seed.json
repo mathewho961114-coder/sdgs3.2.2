@@ -1,0 +1,31 @@
+{
+  "snapshot_date": "2026-12-04",
+  "source_title": "WHO Global Health Observatory xMart — Births attended by health personnel",
+  "source_url": "https://xmart-api-public.who.int/DATA_/RELAY_WHS",
+  "indicator_id": "1772666MDG_0000000025",
+  "indicator_code": "MDG_0000000025",
+  "indicator_name": "由熟練醫療人員接生的出生比例",
+  "unit": "%",
+  "definition": "WHO 國家層級的熟練醫療人員接生覆蓋指標（API 欄位 RATE_PER_100_N）。國家總量不呈現地區、群體、胎齡或照護品質差異，也不能單獨說明新生兒死亡原因。",
+  "source_record_updated_at": "2026-05-18",
+  "records": [
+    {"country_code":"AUS","country_name":"澳洲","year":2023,"value":98.5},
+    {"country_code":"AUT","country_name":"奧地利","year":2024,"value":98.7},
+    {"country_code":"CAN","country_name":"加拿大","year":2023,"value":97.8},
+    {"country_code":"CHN","country_name":"中國大陸","year":2016,"value":99.9},
+    {"country_code":"DNK","country_name":"丹麥","year":2024,"value":96.9},
+    {"country_code":"FRA","country_name":"法國","year":2023,"value":97.6},
+    {"country_code":"DEU","country_name":"德國","year":2023,"value":96.4},
+    {"country_code":"GRC","country_name":"希臘","year":2023,"value":99.7},
+    {"country_code":"ITA","country_name":"義大利","year":2023,"value":99.9},
+    {"country_code":"JPN","country_name":"日本","year":2023,"value":99.8},
+    {"country_code":"PRK","country_name":"北韓","year":2017,"value":99.5},
+    {"country_code":"KOR","country_name":"南韓","year":2024,"value":99.8},
+    {"country_code":"USA","country_name":"美國","year":2023,"value":98.8}
+  ],
+  "notes": [
+    "此版本控管快照只保留本次查詢到的各國最新觀測值；不是即時 API，也不是完整歷史序列。",
+    "其他國家／年份沒有列入快照時，介面顯示待查；缺值不代表服務不足。",
+    "資料觀測年份與死亡率所選年份不同時，只作為明確標年之參考，不代表所選年現況。"
+  ]
+}

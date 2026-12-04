@@ -54,6 +54,8 @@ async function render() {
   try {
     let html, after = () => {};
     if (state.tab === 'recommendations') {
+      view.innerHTML = '<div class="empty" role="status">正在載入所選國家／年份的改善方向…</div>';
+      markRecommendationContextLoading();
       const url = state.recCode && state.recYear
         ? `/api/recommendations?code=${encodeURIComponent(state.recCode)}&year=${state.recYear}`
         : '/api/recommendations';
@@ -85,6 +87,7 @@ async function render() {
         $('rec-ci').textContent = '目前無法讀取所選年份';
         $('rec-target').textContent = 'SDG 2030 參考值：12 / 1,000';
         $('rec-source-note').textContent = `無法取得資料：${e.message}。請確認 server.py 正在執行。`;
+        view.innerHTML = `<div class="empty err" role="alert">無法載入改善方向：${escapeHTML(e.message)}。請確認 server.py 正在執行，並重新選擇國家或年份重試。</div>`;
       } else {
         view.innerHTML = `<div class="empty err">無法取得資料：${escapeHTML(e.message)}。請確認 server.py 正在執行。</div>`;
       }
@@ -269,6 +272,53 @@ function evidenceSummaryHTML(data) {
   </section>`;
 }
 
+function generatedSentenceContentHTML(data) {
+  if (!data.country_year_context) {
+    return '<p class="sentence-empty">選擇國家與年份後，系統會依該年度資料和各改善面向的關鍵詞組成情境句。</p>';
+  }
+  const items = matchingRecommendations(data.recommendations, state.recQuery)
+    .filter(item => item.generated_sentence);
+  if (!items.length) return '<p class="sentence-empty">沒有符合搜尋關鍵詞的情境句。</p>';
+
+  return `<p class="country-year-context">${escapeHTML(data.country_year_context)}</p>
+    <ol class="generated-sentence-list">${items.map(item => {
+      const keywords = (item.sentence_keywords || []).map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('');
+      const badges = (item.sentence_evidence || []).map(evidence =>
+        `<span class="evidence-badge ${evidenceStatusClass(evidence.status)}">${escapeHTML(evidence.status_label)}</span>`
+      ).join('');
+      const sources = (item.sentence_sources || []).map(source =>
+        `<a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.title)}（${escapeHTML(source.observed_year)}）</a>`
+      ).join(' · ');
+      return `<li class="generated-sentence-item">
+        <strong>${escapeHTML(item.category)}</strong>
+        <p>${escapeHTML(item.generated_sentence)}</p>
+        <div class="rec-keywords" aria-label="此句使用的關鍵詞">${keywords}</div>
+        <div class="sentence-evidence-badges">${badges}</div>
+        ${sources ? `<p class="sentence-sources">WHO 國家資料：${sources}</p>` : ''}
+      </li>`;
+    }).join('')}</ol>
+    <p class="note">情境句用來整理查證方向；新生兒死亡率與服務指標本身不能證明死因。</p>`;
+}
+
+function sentenceAndSdgHTML(data) {
+  const definition = data.sdg_definition;
+  const target = definition.target;
+  return `<div class="sentence-sdg-layout">
+    <section class="sentence-panel" aria-live="polite">
+      <h3>國家／年份關鍵詞情境句</h3>
+      <div id="generated-sentence-content">${generatedSentenceContentHTML(data)}</div>
+    </section>
+    <aside class="sdg-meaning" aria-label="SDG 3.2.2 指標意義">
+      <p class="sdg-indicator">${escapeHTML(definition.indicator)}</p>
+      <h3>${escapeHTML(definition.title)}</h3>
+      <p>${escapeHTML(definition.definition)}</p>
+      <p class="sdg-unit">單位：${escapeHTML(definition.unit)}</p>
+      <div class="sdg-target"><strong>${escapeHTML(target.year)} 年目標參考</strong><p>${escapeHTML(target.description)}</p><b>≤ ${escapeHTML(target.value)} / 1,000</b></div>
+      <a href="${escapeHTML(definition.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(definition.source_title)}</a>
+    </aside>
+  </div>`;
+}
+
 function recommendationsHTML(data) {
   const matchCount = matchingRecommendations(data.recommendations, state.recQuery).length;
   const countText = state.recQuery ? `找到 ${matchCount} 個改善方向` : `共 ${matchCount} 個改善方向`;
@@ -276,6 +326,7 @@ function recommendationsHTML(data) {
   return `<section class="rec-results">
       <div class="rec-intro"><h2>建議改善方向</h2><p>${escapeHTML(data.notice)}</p></div>
       ${evidenceSummaryHTML(data)}
+      ${sentenceAndSdgHTML(data)}
       <label class="t" for="rec-search">搜尋關鍵詞</label>
       <input id="rec-search" type="search" value="${escapeHTML(state.recQuery)}" placeholder="例如：早產、感染、產後訪視" aria-label="搜尋改善方向與關鍵詞">
       <p class="rec-count" id="rec-count" aria-live="polite">${countText}</p>
@@ -347,7 +398,7 @@ function markRecommendationContextLoading() {
     : `${selected?.name || '此地區'}無指標資料；仍可參考通用建議。`;
 }
 
-function bindRecommendationEvents(data) {
+function bindRecommendationSelectionEvents() {
   $('rec-country').onchange = event => {
     state.recCode = event.target.value;
     state.recYear = '';
@@ -360,10 +411,15 @@ function bindRecommendationEvents(data) {
     markRecommendationContextLoading();
     render();
   };
+}
+
+function bindRecommendationEvents(data) {
+  bindRecommendationSelectionEvents();
   $('rec-search').oninput = event => {
     state.recQuery = event.target.value;
     const matchCount = matchingRecommendations(data.recommendations, state.recQuery).length;
     $('rec-count').textContent = state.recQuery ? `找到 ${matchCount} 個改善方向` : `共 ${matchCount} 個改善方向`;
+    $('generated-sentence-content').innerHTML = generatedSentenceContentHTML(data);
     $('rec-list').innerHTML = recommendationCards(data.recommendations, state.recQuery);
   };
 }
@@ -411,6 +467,7 @@ async function init() {
   $('from').value = state.from; $('to').value = state.to;
   $('status').textContent = state.meta.status;
   drawRecommendationControls();
+  bindRecommendationSelectionEvents();
   bindEvents(); drawList(); render();
 }
 init();
