@@ -240,6 +240,10 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, KeyError) as e:
             return self._json({"error": str(e)}, 400)
         self._static(url.path)
+    
+    def do_HEAD(self):
+            if self.command != "HEAD":
+                self.wfile.write(body)
 
     def _static(self, path):
         rel = "index.html" if path in ("", "/") else path.lstrip("/")
