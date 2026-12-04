@@ -23,6 +23,7 @@ from recommendations import (
     get_recommendations,
     initialize_database,
 )
+from question_bank import build_question_bank
 
 BASE = Path(__file__).resolve().parent
 STATIC = BASE / "static"
@@ -196,6 +197,14 @@ def dimension_evidence(code, year, observations):
             continue
 
         if not candidates:
+            if dimension["id"] in ("facility_birth", "antenatal_postnatal", "preterm_lbw", "system_quality"):
+                output.append({
+                    "id": dimension["id"], "label": dimension["label"],
+                    "status": "context_only", "status_label": "見官方條件資料",
+                    "analysis": "此摘要未配對該面向的完整數列；請見上方已補入的官方條件資料，依各指標定義、年份與期間判讀。",
+                    "observation": None,
+                })
+                continue
             output.append({
                 "id": dimension["id"],
                 "label": dimension["label"],
@@ -288,6 +297,8 @@ def compose_recommendation_sentence(recommendation, country, year, evidence):
                     "url": source_url,
                     "observed_year": observed_year,
                 })
+        elif item["status"] == "context_only":
+            evidence_clauses.append(f"{item['label']}的指標、年份與來源請見上方官方條件資料")
         elif item["status"] == "pending":
             evidence_clauses.append(f"{item['label']}的 WHO 國家指標待查；缺值不代表服務不足")
         else:
@@ -362,6 +373,7 @@ def api_recommendations(params):
             "comparison": None,
             "country_year_context": None,
             "sdg_definition": SDG_DEFINITION,
+            "question_bank": build_question_bank(),
             "notice": notice,
             "country_indicator_snapshot": get_country_indicator_snapshot(),
             "evidence_dimensions": evidence_dimensions,
@@ -417,6 +429,7 @@ def api_recommendations(params):
         "comparison": comparison,
         "country_year_context": context_sentence,
         "sdg_definition": SDG_DEFINITION,
+        "question_bank": build_question_bank(NAME[code], code, year, value, interval),
         "notice": notice,
         "country_indicator_snapshot": get_country_indicator_snapshot(),
         "evidence_dimensions": evidence_dimensions,

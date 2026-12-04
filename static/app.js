@@ -4,7 +4,7 @@
 const $ = id => document.getElementById(id);
 const state = {
   meta: null, sel: new Set(), from: 0, to: 0, tab: 'chart', asc: false, rankYear: 0,
-  recCode: '', recYear: '', recQuery: ''
+  recCode: '', recYear: '', recQuery: '', bankQuery: '', bankTopic: ''
 };
 const cache = new Map();   // 資料是靜態的，同一個網址只抓一次
 let token = 0;             // 避免快速切換時舊回應蓋掉新畫面
@@ -268,7 +268,7 @@ function evidenceSummaryHTML(data) {
     <p>${selectionText}</p>
     <div class="dimension-statuses">${badges}</div>
     ${source}
-    <p class="note">國家層級資料可能未涵蓋地區或群體差異，也不能單獨判斷死亡原因；目前僅納入本快照已核實的熟練醫療人員接生比例，其餘面向待查。</p>
+    <p class="note">此處摘要使用接生覆蓋資料；醫療機構衛生、產後照護與其他指標請見上方「已補入的官方條件資料」。國家層級數值不能單獨判斷死亡原因。</p>
   </section>`;
 }
 
@@ -319,12 +319,104 @@ function sentenceAndSdgHTML(data) {
   </div>`;
 }
 
+function filteredBankTopics(bank) {
+  const query = state.bankQuery.trim().toLocaleLowerCase();
+  return bank.topics.filter(topic => !state.bankTopic || topic.id === state.bankTopic)
+    .map(topic => {
+      const common = [topic.title, ...topic.keywords].join(' ');
+      const questions = topic.questions.filter(question => !query || [common, question.prompt,
+        question.metric.name, question.action, ...question.keywords].join(' ').toLocaleLowerCase().includes(query));
+      return { ...topic, questions };
+    }).filter(topic => topic.questions.length);
+}
+
+function bankResultsHTML(bank) {
+  const topics = filteredBankTopics(bank);
+  const count = topics.reduce((total, topic) => total + topic.questions.length, 0);
+  if (!count) return '<p class="empty" role="status">沒有符合的查核題，請調整關鍵詞或改善面向。</p>';
+  return `<p class="bank-result-count" role="status">顯示 ${topics.length} 個面向、${count} 道查核題</p>
+    <div class="bank-topic-list">${topics.map(topic => {
+      const sameYear = topic.questions.filter(q => q.status.startsWith('same_year')).length;
+      return `<details class="bank-topic" ${state.bankQuery || state.bankTopic ? 'open' : ''}>
+        <summary><span><strong>${escapeHTML(topic.title)}</strong><small>${topic.questions.length} 道查核題${sameYear ? ` · ${sameYear} 道有同年資料` : ''}</small></span><span class="bank-expand" aria-hidden="true">＋</span></summary>
+        <div class="bank-topic-body">
+          <div class="rec-keywords">${topic.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
+          <ol class="bank-questions">${topic.questions.map(question => {
+            const observation = question.observation;
+            const statusClass = question.status === 'same_year_gap' ? 'coverage-gap'
+              : question.status === 'same_year_met' ? 'same-year' : evidenceStatusClass(question.status);
+            return `<li>
+              <div class="bank-question-heading"><h4>${escapeHTML(question.prompt)}</h4><span class="evidence-badge ${statusClass}">${escapeHTML(question.status_label)}</span></div>
+              <p class="bank-sentence">${escapeHTML(question.sentence)}</p>
+              <div class="rec-keywords" aria-label="本題關鍵詞">${question.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
+              ${observation ? `<p class="bank-observation">${observation.data_kind === 'official_estimate' ? '官方估計值' : observation.data_kind === 'survey' ? '調查期資料值' : '資料值'}：${escapeHTML(observation.value)}${escapeHTML(observation.unit)}（${escapeHTML(observation.year)}） · <a href="${escapeHTML(observation.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(observation.source_title)}</a></p>` : ''}
+              <details class="bank-rule"><summary>所需資料與條件改善行動</summary>
+                <p><strong>所需指標：</strong>${escapeHTML(question.metric.name)}（${escapeHTML(question.metric.unit)}）。</p>
+                <p><strong>查核參考：</strong>${escapeHTML(question.metric.reference_value)}% 完整覆蓋，為本站查核參考；依各題分母判讀，不是 WHO 統一門檻。</p>
+                <p><strong>查證有覆蓋差距時：</strong>${escapeHTML(question.action)}</p>
+                <p><strong>完整覆蓋時：</strong>${escapeHTML(question.maintain)}</p>
+                <p>${escapeHTML(question.scope_note)}</p>
+                ${question.source_url ? `<p><a href="${escapeHTML(question.source_url)}" target="_blank" rel="noopener noreferrer">本題官方指標定義</a></p>` : ''}
+              </details>
+            </li>`;
+          }).join('')}</ol>
+          <p class="bank-sources">題目整理依據：${topic.sources.map(source => `<a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.title)}</a>`).join(' · ')}</p>
+        </div>
+      </details>`;
+    }).join('')}</div>`;
+}
+
+function officialConditionsHTML(bank) {
+  const coverage = bank.data_coverage || {};
+  const indicators = bank.context_indicators || [];
+  const coverageText = coverage.record_count
+    ? `本次收錄 ${coverage.country_count} 個國家／地區、${coverage.indicator_count} 項指標，共 ${coverage.record_count} 筆資料（${coverage.snapshot_date}）。`
+    : '';
+  return `<section class="official-conditions" aria-label="已補入的官方條件資料">
+    <h4>已補入的官方條件資料</h4><p>${escapeHTML(coverageText)}</p>
+    <p class="note">每國每年可取得的指標不同；調查年可能涵蓋前幾年的出生個案，官方估計年也不等於當年實地調查。出生體重與早產比例為出生結果資料，未拿來作100%服務覆蓋比較。</p>
+    ${!indicators.length ? '<p>選擇國家與年份後，顯示已收錄的指標與實際資料年。</p>' : `<p class="note">所選國家／地區共收錄 ${bank.country_data_count} 筆；下列每項配對所選年，無同年資料時列出最近資料年。</p>
+      <div class="official-indicator-grid">${indicators.map(item => `<article class="official-indicator">
+        <strong>${escapeHTML(item.indicator_name)}</strong>
+        <p class="official-value">${escapeHTML(item.value)}${escapeHTML(item.unit)}</p>
+        <p>${escapeHTML(item.kind_label)} · ${escapeHTML(item.status_label)}</p>
+        ${item.lower_bound != null && item.upper_bound != null ? `<p class="note">來源區間：${escapeHTML(item.lower_bound)}–${escapeHTML(item.upper_bound)}</p>` : ''}
+        <details><summary>資料範圍與來源</summary>
+          ${item.reference_period ? `<p>參考期間：${escapeHTML(item.reference_period)}</p>` : ''}
+          ${item.underlying_source_year ? `<p>估計所據來源年：${escapeHTML(item.underlying_source_year)}</p>` : ''}
+          ${[item.period_note, item.method_note, item.definition, item.reference_period_description, item.source_notes, item.notes].filter(Boolean).map(note => `<p>${escapeHTML(note)}</p>`).join('')}
+          ${item.model_predicted_without_eligible_location_input ? '<p>此為模型推估；來源未納入符合模型條件的當地輸入資料。</p>' : ''}
+          <p><a href="${escapeHTML(item.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.source_title)}</a></p>
+          ${item.source_workbook_url ? `<p><a href="${escapeHTML(item.source_workbook_url)}" target="_blank" rel="noopener noreferrer">估計所據來源工作簿</a></p>` : ''}
+          ${item.metadata_url ? `<p><a href="${escapeHTML(item.metadata_url)}" target="_blank" rel="noopener noreferrer">官方指標定義</a></p>` : ''}
+        </details>
+      </article>`).join('')}</div>`}
+  </section>`;
+}
+
+function questionBankHTML(bank) {
+  return `<section class="question-bank" aria-label="改善條件關鍵詞題庫">
+    <div class="bank-title"><h3>改善條件關鍵詞題庫</h3><span>${bank.topics.length} 個面向 · ${escapeHTML(bank.question_count)} 道查核題</span></div>
+    <p class="bank-context">${escapeHTML(bank.range_context)}</p>
+    <div class="bank-bands" aria-label="本站死亡率查核區間">${bank.bands.map(band => `<span class="bank-band ${bank.band?.id === band.id ? 'active' : ''}">${escapeHTML(band.label)}${bank.band?.id === band.id ? ' · 目前區間' : ''}</span>`).join('')}</div>
+    <p class="bank-unit">區間單位：每 1,000 名活產。分類使用未四捨五入的死亡率。</p>
+    <details class="bank-method"><summary>區間與條件判讀方式</summary><p>${escapeHTML(bank.range_notice)}</p><p>${escapeHTML(bank.coverage_notice)}</p><p>同年資料才比較條件；跨年只作參考，缺值標示待查。各面向的排列是本站查核順序，不代表該國的死因或改善優先級。</p></details>
+    ${officialConditionsHTML(bank)}
+    <div class="bank-toolbar">
+      <div><label class="t" for="bank-search">搜尋題目或關鍵詞</label><input id="bank-search" type="search" value="${escapeHTML(state.bankQuery)}" placeholder="例如：醫院衛生、洗手、產後" aria-label="搜尋條件題庫"></div>
+      <div><label class="t" for="bank-topic">改善面向</label><select id="bank-topic"><option value="">全部面向</option>${bank.topics.map(topic => `<option value="${escapeHTML(topic.id)}" ${state.bankTopic === topic.id ? 'selected' : ''}>${escapeHTML(topic.title)}</option>`).join('')}</select></div>
+    </div>
+    <div id="bank-results">${bankResultsHTML(bank)}</div>
+  </section>`;
+}
+
 function recommendationsHTML(data) {
   const matchCount = matchingRecommendations(data.recommendations, state.recQuery).length;
   const countText = state.recQuery ? `找到 ${matchCount} 個改善方向` : `共 ${matchCount} 個改善方向`;
 
   return `<section class="rec-results">
       <div class="rec-intro"><h2>建議改善方向</h2><p>${escapeHTML(data.notice)}</p></div>
+      ${questionBankHTML(data.question_bank)}
       ${evidenceSummaryHTML(data)}
       ${sentenceAndSdgHTML(data)}
       <label class="t" for="rec-search">搜尋關鍵詞</label>
@@ -375,7 +467,7 @@ function drawRecommendationControls() {
 
 function updateRecommendationYearOptions() {
   const selected = regions().find(item => item.code === state.recCode);
-  const availableYears = selected?.data_years || [];
+  const availableYears = selected ? state.meta.years : [];
   const select = $('rec-year');
   if (!select) return;
   select.disabled = !state.recCode || availableYears.length === 0;
@@ -415,6 +507,14 @@ function bindRecommendationSelectionEvents() {
 
 function bindRecommendationEvents(data) {
   bindRecommendationSelectionEvents();
+  $('bank-search').oninput = event => {
+    state.bankQuery = event.target.value;
+    $('bank-results').innerHTML = bankResultsHTML(data.question_bank);
+  };
+  $('bank-topic').onchange = event => {
+    state.bankTopic = event.target.value;
+    $('bank-results').innerHTML = bankResultsHTML(data.question_bank);
+  };
   $('rec-search').oninput = event => {
     state.recQuery = event.target.value;
     const matchCount = matchingRecommendations(data.recommendations, state.recQuery).length;

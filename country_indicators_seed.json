@@ -9,23 +9,1830 @@
   "definition": "WHO 國家層級的熟練醫療人員接生覆蓋指標（API 欄位 RATE_PER_100_N）。國家總量不呈現地區、群體、胎齡或照護品質差異，也不能單獨說明新生兒死亡原因。",
   "source_record_updated_at": "2026-05-18",
   "records": [
-    {"country_code":"AUS","country_name":"澳洲","year":2023,"value":98.5},
-    {"country_code":"AUT","country_name":"奧地利","year":2024,"value":98.7},
-    {"country_code":"CAN","country_name":"加拿大","year":2023,"value":97.8},
-    {"country_code":"CHN","country_name":"中國大陸","year":2016,"value":99.9},
-    {"country_code":"DNK","country_name":"丹麥","year":2024,"value":96.9},
-    {"country_code":"FRA","country_name":"法國","year":2023,"value":97.6},
-    {"country_code":"DEU","country_name":"德國","year":2023,"value":96.4},
-    {"country_code":"GRC","country_name":"希臘","year":2023,"value":99.7},
-    {"country_code":"ITA","country_name":"義大利","year":2023,"value":99.9},
-    {"country_code":"JPN","country_name":"日本","year":2023,"value":99.8},
-    {"country_code":"PRK","country_name":"北韓","year":2017,"value":99.5},
-    {"country_code":"KOR","country_name":"南韓","year":2024,"value":99.8},
-    {"country_code":"USA","country_name":"美國","year":2023,"value":98.8}
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2000,
+      "value": 99.0,
+      "source_record_id": "029b2fcb-15fa-807a-8b91-019e3aedff20"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2001,
+      "value": 99.0,
+      "source_record_id": "32d2a30d-25c9-8a42-8b99-019e3aedff20"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2002,
+      "value": 99.0,
+      "source_record_id": "da837862-1c07-863b-8e42-019e3aedff21"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2003,
+      "value": 99.0,
+      "source_record_id": "8502d03b-8446-83d7-9cb2-019e3aedff55"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2004,
+      "value": 99.0,
+      "source_record_id": "77b40a46-791e-838e-8c36-019e3aedff2e"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2005,
+      "value": 99.0,
+      "source_record_id": "46bb534d-2ac9-8749-9a4a-019e3aedff27"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2006,
+      "value": 99.0,
+      "source_record_id": "ce4c2df5-bd78-8df0-8aa8-019e3aedff2c"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2007,
+      "value": 99.0,
+      "source_record_id": "aa2fd1f5-4524-8411-9be0-019e3aedff22"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2008,
+      "value": 99.0,
+      "source_record_id": "423623e8-1916-8921-9df3-019e3aedff56"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2009,
+      "value": 99.0,
+      "source_record_id": "7235790b-f134-884e-9462-019e3aedff2d"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2010,
+      "value": 99.0,
+      "source_record_id": "7f130c00-91a7-8371-8802-019e3aedff26"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2011,
+      "value": 99.0,
+      "source_record_id": "21cff84c-39c6-81db-855d-019e3aedff57"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2012,
+      "value": 99.0,
+      "source_record_id": "02eb96c6-d804-842a-84eb-019e3aedff2b"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2013,
+      "value": 99.0,
+      "source_record_id": "9a444559-079a-89ff-8963-019e3aedff40"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2014,
+      "value": 100.0,
+      "source_record_id": "eb7aae86-a8fc-8a7c-848a-019e3aedff24"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2015,
+      "value": 99.0,
+      "source_record_id": "0cf4eff0-b84b-8431-9595-019e3aedff3a"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2016,
+      "value": 98.8,
+      "source_record_id": "90b467d3-07eb-8ebd-898f-019e3aedff40"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2017,
+      "value": 99.4,
+      "source_record_id": "4152422f-2ba5-84bd-9093-019e3aedff31"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2018,
+      "value": 98.7,
+      "source_record_id": "0241ff10-a3c7-87d4-8a3f-019e3aedff37"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2019,
+      "value": 98.8,
+      "source_record_id": "da8becac-9655-88e1-9a71-019e3aedff3c"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2020,
+      "value": 98.8,
+      "source_record_id": "9555d765-c959-8113-8494-019e3aedff35"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2021,
+      "value": 98.7,
+      "source_record_id": "b4d6bc62-1583-866d-9a73-019e3aedff42"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2022,
+      "value": 98.5,
+      "source_record_id": "a7899b0a-e6ae-8807-8c57-019e3aedff58"
+    },
+    {
+      "country_code": "AUS",
+      "country_name": "澳洲",
+      "year": 2023,
+      "value": 98.5,
+      "source_record_id": "0fcfe2de-5739-8cd2-9264-019e3aedff3d"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2000,
+      "value": 98.0,
+      "source_record_id": "17f754e5-27d5-8330-8b92-019e3aedff20"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2001,
+      "value": 98.0,
+      "source_record_id": "469b9cc5-288c-80db-8b9a-019e3aedff20"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2002,
+      "value": 98.0,
+      "source_record_id": "43ba7fb6-f701-800a-8e43-019e3aedff21"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2003,
+      "value": 98.0,
+      "source_record_id": "fb18f846-7d4c-8e0e-9cb3-019e3aedff55"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2004,
+      "value": 98.0,
+      "source_record_id": "64a0471e-42f7-8056-8c37-019e3aedff2e"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2005,
+      "value": 99.0,
+      "source_record_id": "da694ee4-952d-8c4c-9a4b-019e3aedff27"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2006,
+      "value": 99.0,
+      "source_record_id": "6401fedb-b21d-87f6-8aa9-019e3aedff2c"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2007,
+      "value": 99.0,
+      "source_record_id": "7ba950db-086d-8c9f-9be1-019e3aedff22"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2008,
+      "value": 99.0,
+      "source_record_id": "c4a98297-6638-8da1-9df4-019e3aedff56"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2009,
+      "value": 99.0,
+      "source_record_id": "8d84dd9d-5ff7-87e3-9463-019e3aedff2d"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2010,
+      "value": 99.0,
+      "source_record_id": "e0d2213f-5cbd-8d0c-8803-019e3aedff26"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2011,
+      "value": 99.0,
+      "source_record_id": "dfd0e2a0-77b4-8e7e-855e-019e3aedff57"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2012,
+      "value": 99.0,
+      "source_record_id": "4ba1261e-a595-8929-84ec-019e3aedff2b"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2013,
+      "value": 99.0,
+      "source_record_id": "bd01ede8-2769-86a1-8964-019e3aedff40"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2014,
+      "value": 99.0,
+      "source_record_id": "474bfe59-3094-800a-848b-019e3aedff24"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2015,
+      "value": 99.0,
+      "source_record_id": "32501aad-f9a1-8872-9596-019e3aedff3a"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2016,
+      "value": 98.4,
+      "source_record_id": "ab66e739-5e9f-8a5c-8990-019e3aedff40"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2017,
+      "value": 98.4,
+      "source_record_id": "1ff1a7de-544a-831a-9094-019e3aedff31"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2018,
+      "value": 98.4,
+      "source_record_id": "d65e6a58-0347-8e2a-8a40-019e3aedff37"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2019,
+      "value": 98.4,
+      "source_record_id": "120ab77c-4723-8c34-9a72-019e3aedff3c"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2020,
+      "value": 98.1,
+      "source_record_id": "56ed6fa5-c707-8f19-8495-019e3aedff35"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2021,
+      "value": 98.0,
+      "source_record_id": "994629e2-a867-8790-9a74-019e3aedff42"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2022,
+      "value": 98.1,
+      "source_record_id": "c7c225a2-9e1b-867e-8c58-019e3aedff58"
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "奧地利",
+      "year": 2024,
+      "value": 98.7,
+      "source_record_id": "daaefb2e-b9bb-8522-8420-019e3aedff59"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2000,
+      "value": 99.0,
+      "source_record_id": "07e8befd-f078-837f-9c8c-019e3aedff55"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2001,
+      "value": 99.0,
+      "source_record_id": "aa6dd77b-65a4-8d61-8ba8-019e3aedff20"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2002,
+      "value": 99.0,
+      "source_record_id": "c379aa48-6568-80f7-8e12-019e3aedff21"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2003,
+      "value": 99.0,
+      "source_record_id": "f98998db-840b-858f-9dac-019e3aedff56"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2004,
+      "value": 99.0,
+      "source_record_id": "4982917e-4d91-8b08-8a9b-019e3aedff2c"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2005,
+      "value": 99.0,
+      "source_record_id": "a4c3e2f1-dd92-8a89-9a5b-019e3aedff27"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2006,
+      "value": 100.0,
+      "source_record_id": "2d7a3e39-f866-8ee2-8ff0-019e3aedff3f"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2007,
+      "value": 99.0,
+      "source_record_id": "71b5b70d-a2e7-8e2b-9471-019e3aedff2f"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2008,
+      "value": 99.0,
+      "source_record_id": "c95e922e-704a-821c-881f-019e3aedff25"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2009,
+      "value": 99.0,
+      "source_record_id": "84ec9fc7-cf20-8862-9030-019e3aedff3f"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2010,
+      "value": 99.0,
+      "source_record_id": "1884f632-9d0a-832f-85ae-019e3aedff23"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2011,
+      "value": 98.0,
+      "source_record_id": "fed7a526-87f1-83c7-880a-019e3aedff26"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2012,
+      "value": 98.0,
+      "source_record_id": "a4ecd7ef-6830-8672-8ba6-019e3aedff29"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2013,
+      "value": 98.0,
+      "source_record_id": "fe0bdd09-a303-8e17-84f8-019e3aedff2b"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2014,
+      "value": 98.0,
+      "source_record_id": "2c111a70-0dbb-8489-8c10-019e3aedff2e"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2015,
+      "value": 98.0,
+      "source_record_id": "1bddc5f9-87b0-887e-898e-019e3aedff40"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2016,
+      "value": 97.8,
+      "source_record_id": "bc54296f-b9d0-8d02-9775-019e3aedff41"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2017,
+      "value": 97.9,
+      "source_record_id": "b1712487-512a-82bd-9a5d-019e3aedff3c"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2018,
+      "value": 98.0,
+      "source_record_id": "00ad51fb-dff7-8d45-8a50-019e3aedff37"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2019,
+      "value": 98.1,
+      "source_record_id": "150ecfca-6998-8925-8fb9-019e3aedff3b"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2020,
+      "value": 97.7,
+      "source_record_id": "20f164ed-3a48-8afa-84a4-019e3aedff35"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2021,
+      "value": 97.6,
+      "source_record_id": "4ad13850-d49d-85cd-9a83-019e3aedff42"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2022,
+      "value": 97.8,
+      "source_record_id": "04e622ad-ee5b-8a59-8c66-019e3aedff58"
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "加拿大",
+      "year": 2023,
+      "value": 97.8,
+      "source_record_id": "e99a3045-6399-8f0f-8fd9-019e3aedff3b"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2000,
+      "value": 97.0,
+      "source_record_id": "2d25569e-a02e-8c0f-9c91-019e3aedff55"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2001,
+      "value": 97.0,
+      "source_record_id": "38c204ac-a9ec-8406-9a2a-019e3aedff27"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2002,
+      "value": 97.0,
+      "source_record_id": "5564567d-0a19-8c6f-8e14-019e3aedff21"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2003,
+      "value": 96.0,
+      "source_record_id": "740bd560-38b6-8bc1-9dae-019e3aedff56"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2004,
+      "value": 97.0,
+      "source_record_id": "87b3ef67-3806-894c-8a9e-019e3aedff2c"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2005,
+      "value": 98.0,
+      "source_record_id": "6d3ee1b9-1ae3-82b2-9a5e-019e3aedff27"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2006,
+      "value": 98.0,
+      "source_record_id": "9747e73c-f0f3-8795-8ff4-019e3aedff3f"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2007,
+      "value": 98.0,
+      "source_record_id": "691e1f02-6ce7-8983-9475-019e3aedff2f"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2008,
+      "value": 99.0,
+      "source_record_id": "9516fc83-eed3-89b1-8823-019e3aedff25"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2009,
+      "value": 99.0,
+      "source_record_id": "a3a71dbd-ddf7-8038-8937-019e3aedff40"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2010,
+      "value": 100.0,
+      "source_record_id": "11701966-e8f3-8d00-8378-019e3aedff30"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2011,
+      "value": 100.0,
+      "source_record_id": "15045e1d-f1c2-834e-880d-019e3aedff26"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2012,
+      "value": 100.0,
+      "source_record_id": "36fcee25-2641-83d2-8ba8-019e3aedff29"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2013,
+      "value": 100.0,
+      "source_record_id": "66010379-c14d-8047-84fb-019e3aedff2b"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2014,
+      "value": 100.0,
+      "source_record_id": "7374471a-4c0e-8e99-8c13-019e3aedff2e"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2015,
+      "value": 100.0,
+      "source_record_id": "3e64b6d5-805a-8c9a-93e1-019e3aedff38"
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "中國大陸",
+      "year": 2016,
+      "value": 99.9,
+      "source_record_id": "00f75d01-40b3-88af-9779-019e3aedff41"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2000,
+      "value": 99.0,
+      "source_record_id": "e43a9558-f75d-8a5c-8b88-019e3aedff20"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2001,
+      "value": 99.0,
+      "source_record_id": "ccd3a037-6805-8fff-848e-019e3aedff24"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2002,
+      "value": 99.0,
+      "source_record_id": "4a02e282-ea0b-853c-857b-019e3aedff3e"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2003,
+      "value": 99.0,
+      "source_record_id": "d371b5de-797a-8c86-84af-019e3aedff24"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2004,
+      "value": 98.0,
+      "source_record_id": "82be8ed5-c1a6-8bd3-8596-019e3aedff3e"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2005,
+      "value": 98.0,
+      "source_record_id": "26ad93f0-21c7-82a1-9db9-019e3aedff56"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2006,
+      "value": 98.0,
+      "source_record_id": "19aeda63-d1c6-80de-9a98-019e3aedff2a"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2007,
+      "value": 98.0,
+      "source_record_id": "c10e11a0-546d-8fe9-900c-019e3aedff3f"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2008,
+      "value": 99.0,
+      "source_record_id": "cb4044f8-e8de-8b32-9bf8-019e3aedff22"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2009,
+      "value": 98.0,
+      "source_record_id": "71698026-ee7c-80a4-9acd-019e3aedff2a"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2010,
+      "value": 97.0,
+      "source_record_id": "665245fe-2845-88d1-838c-019e3aedff30"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2011,
+      "value": 97.0,
+      "source_record_id": "acb5564c-63ed-8457-85b3-019e3aedff23"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2012,
+      "value": 97.0,
+      "source_record_id": "e8e91d01-3023-845e-85bd-019e3aedff23"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2013,
+      "value": 97.0,
+      "source_record_id": "2a008134-3eed-8fec-93c6-019e3aedff38"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2014,
+      "value": 97.0,
+      "source_record_id": "435d5b71-be30-873d-897f-019e3aedff40"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2015,
+      "value": 97.0,
+      "source_record_id": "d04c8452-305c-87bc-8580-019e3aedff57"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2016,
+      "value": 96.2,
+      "source_record_id": "2e3fb797-9a36-8a59-93ec-019e3aedff38"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2017,
+      "value": 97.1,
+      "source_record_id": "44f15389-9d71-8242-95ae-019e3aedff3a"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2018,
+      "value": 96.2,
+      "source_record_id": "8ecaa16a-2285-8f67-8c25-019e3aedff58"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2019,
+      "value": 96.2,
+      "source_record_id": "a8d79150-cff1-886c-979c-019e3aedff41"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2020,
+      "value": 96.2,
+      "source_record_id": "3e0f415f-2bc8-8896-84b5-019e3aedff35"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2021,
+      "value": 96.3,
+      "source_record_id": "13e2fdb7-436f-8a6b-8fbc-019e3aedff39"
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "德國",
+      "year": 2023,
+      "value": 96.4,
+      "source_record_id": "05ce0e6c-e9db-872a-9a95-019e3aedff42"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2000,
+      "value": 99.0,
+      "source_record_id": "e678fae7-5780-8ddd-8410-019e3aedff1f"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2001,
+      "value": 99.0,
+      "source_record_id": "9ac3ecbf-1f99-8128-9c9d-019e3aedff55"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2002,
+      "value": 99.0,
+      "source_record_id": "2e927d45-cb1f-88ba-8e1a-019e3aedff21"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2003,
+      "value": 99.0,
+      "source_record_id": "3bf649bd-340b-8c55-84a6-019e3aedff24"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2004,
+      "value": 99.0,
+      "source_record_id": "0ae56adc-7cc3-86f7-858c-019e3aedff3e"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2005,
+      "value": 99.0,
+      "source_record_id": "f9a530f3-5d72-8075-98c2-019e3aedff28"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2006,
+      "value": 99.0,
+      "source_record_id": "92a3eb62-9a2d-8a40-8ffc-019e3aedff3f"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2007,
+      "value": 98.0,
+      "source_record_id": "82f7afa5-91d1-8e91-8ab3-019e3aedff2c"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2009,
+      "value": 99.0,
+      "source_record_id": "99d82a37-e400-872e-9ac4-019e3aedff2a"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2010,
+      "value": 99.0,
+      "source_record_id": "eb95bf88-b87e-8089-8380-019e3aedff30"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2011,
+      "value": 99.0,
+      "source_record_id": "d6841ed1-766c-8af9-8814-019e3aedff26"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2012,
+      "value": 98.0,
+      "source_record_id": "edd1cd10-1f5f-84a3-8826-019e3aedff26"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2013,
+      "value": 96.0,
+      "source_record_id": "a64309ee-f713-8ea3-8502-019e3aedff2b"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2014,
+      "value": 96.0,
+      "source_record_id": "6bf905c9-10b9-8c81-8973-019e3aedff40"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2015,
+      "value": 95.0,
+      "source_record_id": "46b57cd0-39d8-89ae-8d75-019e3aedff36"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2016,
+      "value": 94.4,
+      "source_record_id": "ad57bbab-7915-8949-977f-019e3aedff41"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2017,
+      "value": 95.1,
+      "source_record_id": "b485bbc0-3ac5-89a1-9a66-019e3aedff3c"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2018,
+      "value": 95.3,
+      "source_record_id": "366f228e-6b5c-80e7-8c1c-019e3aedff58"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2019,
+      "value": 96.2,
+      "source_record_id": "ce94e152-a41e-86c8-8fc2-019e3aedff3b"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2020,
+      "value": 96.6,
+      "source_record_id": "74a5e4ef-2afa-8718-84aa-019e3aedff35"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2021,
+      "value": 96.4,
+      "source_record_id": "9fb2076b-48cf-89dd-9a89-019e3aedff42"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2022,
+      "value": 96.4,
+      "source_record_id": "39803829-e24c-87b8-840e-019e3aedff59"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2023,
+      "value": 96.7,
+      "source_record_id": "f16d9a29-043e-8b00-9a8d-019e3aedff42"
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "丹麥",
+      "year": 2024,
+      "value": 96.9,
+      "source_record_id": "f8eff5cb-d94a-86d7-8d53-019e3aedff36"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2001,
+      "value": 100.0,
+      "source_record_id": "b31bb33e-6f66-802f-9ca2-019e3aedff55"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2004,
+      "value": 98.0,
+      "source_record_id": "a68b87f8-5fe1-8271-8593-019e3aedff3e"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2005,
+      "value": 98.0,
+      "source_record_id": "8a3cc1a1-7a99-8b5f-9db7-019e3aedff56"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2006,
+      "value": 98.0,
+      "source_record_id": "64468194-3148-8c72-9003-019e3aedff3f"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2007,
+      "value": 98.0,
+      "source_record_id": "e7cd4def-9bdd-8823-900a-019e3aedff3f"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2008,
+      "value": 98.0,
+      "source_record_id": "27b37926-5c26-825d-9bf6-019e3aedff22"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2009,
+      "value": 98.0,
+      "source_record_id": "34550fe0-95fc-82f5-9acb-019e3aedff2a"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2010,
+      "value": 98.0,
+      "source_record_id": "226b9430-290c-8fca-8388-019e3aedff30"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2011,
+      "value": 96.0,
+      "source_record_id": "c6387af2-19c9-8035-85b1-019e3aedff23"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2012,
+      "value": 97.0,
+      "source_record_id": "26af1d20-f257-840d-9a29-019e3aedff27"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2013,
+      "value": 98.0,
+      "source_record_id": "5934d761-64b3-8326-8a8d-019e3aedff2c"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2014,
+      "value": 98.0,
+      "source_record_id": "e95585a2-17ab-879a-897c-019e3aedff40"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2015,
+      "value": 98.0,
+      "source_record_id": "280e8ee0-7ef6-8e3f-857e-019e3aedff57"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2016,
+      "value": 97.4,
+      "source_record_id": "458f1cd6-a208-8066-93ea-019e3aedff38"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2017,
+      "value": 98.0,
+      "source_record_id": "07d768af-6b36-89ce-9a6c-019e3aedff3c"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2018,
+      "value": 98.1,
+      "source_record_id": "04cd8282-7c9a-8c11-8c22-019e3aedff58"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2019,
+      "value": 97.6,
+      "source_record_id": "0f3e6a05-707b-8501-979a-019e3aedff41"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2020,
+      "value": 98.2,
+      "source_record_id": "2671e99d-b264-8c60-84b1-019e3aedff35"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2021,
+      "value": 97.3,
+      "source_record_id": "fdeaed34-11dd-8418-8fb9-019e3aedff39"
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "法國",
+      "year": 2023,
+      "value": 97.6,
+      "source_record_id": "49ad205c-10a2-8222-9a93-019e3aedff42"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2000,
+      "value": 100.0,
+      "source_record_id": "17ac88b8-b848-849e-8b8a-019e3aedff20"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2001,
+      "value": 100.0,
+      "source_record_id": "75d2e3a5-3416-8cb5-848f-019e3aedff24"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2002,
+      "value": 100.0,
+      "source_record_id": "f7eeb32a-f7f4-85be-857d-019e3aedff3e"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2003,
+      "value": 100.0,
+      "source_record_id": "3e160882-1441-83d0-84b1-019e3aedff24"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2004,
+      "value": 100.0,
+      "source_record_id": "d058347a-a6a7-8ea6-8597-019e3aedff3e"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2005,
+      "value": 100.0,
+      "source_record_id": "adaa187b-e78a-8cd4-9dbb-019e3aedff56"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2006,
+      "value": 100.0,
+      "source_record_id": "6f07e0d7-7590-8964-9a9a-019e3aedff2a"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2007,
+      "value": 100.0,
+      "source_record_id": "6d90e81d-ee0c-83f7-900e-019e3aedff3f"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2008,
+      "value": 100.0,
+      "source_record_id": "c53e3d9c-f3e4-8b62-9bfb-019e3aedff22"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2009,
+      "value": 100.0,
+      "source_record_id": "fce14a6d-624e-89c4-9acf-019e3aedff2a"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2010,
+      "value": 100.0,
+      "source_record_id": "4a0d9fb0-490b-8e80-838e-019e3aedff30"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2011,
+      "value": 100.0,
+      "source_record_id": "da809773-f254-8ad3-85b5-019e3aedff23"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2012,
+      "value": 100.0,
+      "source_record_id": "0575485f-4f90-8420-85be-019e3aedff23"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2013,
+      "value": 100.0,
+      "source_record_id": "e694de3f-f240-8175-93c7-019e3aedff38"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2014,
+      "value": 100.0,
+      "source_record_id": "21030556-d43a-8799-8981-019e3aedff40"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2015,
+      "value": 100.0,
+      "source_record_id": "090fa97b-cc45-82f6-8581-019e3aedff57"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2016,
+      "value": 99.9,
+      "source_record_id": "6a73433f-6edb-8d4c-93ed-019e3aedff38"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2017,
+      "value": 99.9,
+      "source_record_id": "35983d34-d32e-846b-95b0-019e3aedff3a"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2018,
+      "value": 99.9,
+      "source_record_id": "6f0afd09-910f-8930-8c27-019e3aedff58"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2019,
+      "value": 99.9,
+      "source_record_id": "a37593d8-fd9b-8a0e-979e-019e3aedff41"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2020,
+      "value": 99.9,
+      "source_record_id": "69a7092d-ee40-83e6-84b6-019e3aedff35"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2021,
+      "value": 99.9,
+      "source_record_id": "1b08ebc8-bb6c-8ccd-8fbd-019e3aedff39"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2022,
+      "value": 99.9,
+      "source_record_id": "00ec25bd-7444-897c-84bf-019e3aedff35"
+    },
+    {
+      "country_code": "GRC",
+      "country_name": "希臘",
+      "year": 2023,
+      "value": 99.7,
+      "source_record_id": "56205066-beea-81b2-9a97-019e3aedff42"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2000,
+      "value": 100.0,
+      "source_record_id": "76be2367-d3ce-824e-83f1-019e3aedff1f"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2002,
+      "value": 100.0,
+      "source_record_id": "545cb651-c53c-8c6f-8582-019e3aedff3e"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2003,
+      "value": 100.0,
+      "source_record_id": "a99f4486-07db-800a-87e9-019e3aedff25"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2004,
+      "value": 100.0,
+      "source_record_id": "f7668843-5440-8405-859c-019e3aedff3e"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2005,
+      "value": 100.0,
+      "source_record_id": "5c27a409-41e4-888b-9dc4-019e3aedff56"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2006,
+      "value": 100.0,
+      "source_record_id": "6c10b9dd-868a-84ec-9aa3-019e3aedff2a"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2007,
+      "value": 100.0,
+      "source_record_id": "916ccc15-f6f0-8fff-9017-019e3aedff3f"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2008,
+      "value": 100.0,
+      "source_record_id": "8c12a62a-e896-82a4-859c-019e3aedff23"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2009,
+      "value": 100.0,
+      "source_record_id": "861b8fe0-a12f-8881-9ad7-019e3aedff2a"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2010,
+      "value": 100.0,
+      "source_record_id": "6d6852b1-5899-86b8-9468-019e3aedff2d"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2011,
+      "value": 100.0,
+      "source_record_id": "3a05ac66-31f7-829d-8392-019e3aedff30"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2013,
+      "value": 100.0,
+      "source_record_id": "4cb08216-40ef-8274-8bb2-019e3aedff29"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2014,
+      "value": 100.0,
+      "source_record_id": "bb0b0b30-639d-86fe-93cf-019e3aedff38"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2015,
+      "value": 100.0,
+      "source_record_id": "11ddb17e-c7bb-802c-826f-019e3aedff34"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2016,
+      "value": 99.9,
+      "source_record_id": "6bf0cb08-3d3f-8167-8d7a-019e3aedff36"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2017,
+      "value": 99.9,
+      "source_record_id": "7d370723-a33a-8bef-8fa9-019e3aedff3b"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2018,
+      "value": 99.9,
+      "source_record_id": "a5ccc114-e13f-8725-8290-019e3aedff34"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2019,
+      "value": 99.8,
+      "source_record_id": "be74a328-7fdb-8c6d-97aa-019e3aedff41"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2020,
+      "value": 99.8,
+      "source_record_id": "1dc8d994-bcf8-8c4d-9f91-019e3aedff32"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2021,
+      "value": 99.4,
+      "source_record_id": "6a99889c-d31c-8d43-8fc8-019e3aedff39"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2022,
+      "value": 99.9,
+      "source_record_id": "42c4c63a-0efe-84fa-84c7-019e3aedff35"
+    },
+    {
+      "country_code": "ITA",
+      "country_name": "義大利",
+      "year": 2023,
+      "value": 99.9,
+      "source_record_id": "bd1c8659-fe49-8465-9577-019e3aedff3a"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2000,
+      "value": 100.0,
+      "source_record_id": "d740e2e5-81ad-8ae8-83f4-019e3aedff1f"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2001,
+      "value": 100.0,
+      "source_record_id": "b0291f79-85e5-8e49-8496-019e3aedff24"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2002,
+      "value": 100.0,
+      "source_record_id": "fdc77274-9e71-8515-8584-019e3aedff3e"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2003,
+      "value": 100.0,
+      "source_record_id": "cc050239-3d61-8c39-87ea-019e3aedff25"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2004,
+      "value": 100.0,
+      "source_record_id": "d30a3239-0c15-8897-859e-019e3aedff3e"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2005,
+      "value": 100.0,
+      "source_record_id": "858ba18f-ebb4-8b25-9dc7-019e3aedff56"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2006,
+      "value": 100.0,
+      "source_record_id": "fcfc6fb0-eaa6-8713-9aa5-019e3aedff2a"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2007,
+      "value": 100.0,
+      "source_record_id": "afc36aed-68ab-8554-9019-019e3aedff3f"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2008,
+      "value": 100.0,
+      "source_record_id": "3b591f8a-2777-8d38-859d-019e3aedff23"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2009,
+      "value": 100.0,
+      "source_record_id": "e71118fa-41d4-88f2-98e9-019e3aedff28"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2010,
+      "value": 100.0,
+      "source_record_id": "112f8f77-446d-8aa6-946a-019e3aedff2d"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2011,
+      "value": 100.0,
+      "source_record_id": "2bb192c8-fd2e-8909-8394-019e3aedff30"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2012,
+      "value": 100.0,
+      "source_record_id": "7c301d45-58be-8833-85cd-019e3aedff23"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2014,
+      "value": 100.0,
+      "source_record_id": "199438cb-a189-8d1e-93d1-019e3aedff38"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2015,
+      "value": 100.0,
+      "source_record_id": "97f479d8-34b7-8d15-8271-019e3aedff34"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2016,
+      "value": 99.8,
+      "source_record_id": "e5f6bcd5-14ea-88e7-8d7d-019e3aedff36"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2017,
+      "value": 99.9,
+      "source_record_id": "fc5ef567-2533-8216-8fab-019e3aedff3b"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2018,
+      "value": 99.9,
+      "source_record_id": "2f078407-498e-807a-8292-019e3aedff34"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2019,
+      "value": 99.9,
+      "source_record_id": "79d6fa11-8ad7-8630-97ac-019e3aedff41"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2020,
+      "value": 99.9,
+      "source_record_id": "1848c404-a861-8a3d-9f93-019e3aedff32"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2021,
+      "value": 99.8,
+      "source_record_id": "18b0c4e0-a301-8dab-8fcb-019e3aedff39"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2022,
+      "value": 99.8,
+      "source_record_id": "67409063-27cc-88b3-84c9-019e3aedff35"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "日本",
+      "year": 2023,
+      "value": 99.8,
+      "source_record_id": "b13f3711-5a90-8940-9579-019e3aedff3a"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2000,
+      "value": 100.0,
+      "source_record_id": "16a9256f-a86b-80a8-83f8-019e3aedff1f"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2003,
+      "value": 100.0,
+      "source_record_id": "86cf92ab-ecf5-80da-87ed-019e3aedff25"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2009,
+      "value": 100.0,
+      "source_record_id": "e3b4045c-4b24-82dd-98ed-019e3aedff28"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2012,
+      "value": 100.0,
+      "source_record_id": "fc24f508-9f43-8a41-85d0-019e3aedff23"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2015,
+      "value": 100.0,
+      "source_record_id": "d3776179-95c7-8eb0-9077-019e3aedff31"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2021,
+      "value": 100.0,
+      "source_record_id": "5741cb9e-ccd2-891e-8fcc-019e3aedff39"
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "南韓",
+      "year": 2024,
+      "value": 99.8,
+      "source_record_id": "06fae733-7b29-8c35-9e7b-019e3aedff33"
+    },
+    {
+      "country_code": "PRK",
+      "country_name": "北韓",
+      "year": 2000,
+      "value": 97.0,
+      "source_record_id": "3b2aa4e6-72f0-838c-83f7-019e3aedff1f"
+    },
+    {
+      "country_code": "PRK",
+      "country_name": "北韓",
+      "year": 2004,
+      "value": 97.0,
+      "source_record_id": "14bffb0d-eecb-8900-85a0-019e3aedff3e"
+    },
+    {
+      "country_code": "PRK",
+      "country_name": "北韓",
+      "year": 2009,
+      "value": 100.0,
+      "source_record_id": "ca58dc38-eed1-8174-98ec-019e3aedff28"
+    },
+    {
+      "country_code": "PRK",
+      "country_name": "北韓",
+      "year": 2017,
+      "value": 99.5,
+      "source_record_id": "ca38d01a-416c-8685-8fad-019e3aedff3b"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2000,
+      "value": 99.0,
+      "source_record_id": "63a2d885-b238-8771-8571-019e3aedff3e"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2001,
+      "value": 99.0,
+      "source_record_id": "22a5a45b-4839-8bac-8e35-019e3aedff21"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2002,
+      "value": 100.0,
+      "source_record_id": "3bbcb6e0-f82c-8331-9a43-019e3aedff27"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2003,
+      "value": 99.0,
+      "source_record_id": "9d986dff-64dd-8f69-8c26-019e3aedff2e"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2004,
+      "value": 99.0,
+      "source_record_id": "781e38b0-d540-840a-8bde-019e3aedff29"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2005,
+      "value": 99.0,
+      "source_record_id": "99e5bc6a-cdf0-859e-9468-019e3aedff2f"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2006,
+      "value": 99.0,
+      "source_record_id": "ef787aa4-ae0e-88a3-8813-019e3aedff25"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2007,
+      "value": 99.0,
+      "source_record_id": "8c438313-4aff-8718-98e5-019e3aedff28"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2008,
+      "value": 99.0,
+      "source_record_id": "49703f44-1870-8814-8ac1-019e3aedff2c"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2009,
+      "value": 99.0,
+      "source_record_id": "4b50fcba-5f7a-89ad-87f3-019e3aedff26"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2010,
+      "value": 99.0,
+      "source_record_id": "f94cd167-e71d-87b0-84d7-019e3aedff2b"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2011,
+      "value": 99.0,
+      "source_record_id": "326e6719-3e38-8a08-8959-019e3aedff40"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2012,
+      "value": 99.0,
+      "source_record_id": "286a4a9c-066a-850a-949c-019e3aedff2d"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2013,
+      "value": 99.0,
+      "source_record_id": "b368aa75-edde-88b2-847b-019e3aedff24"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2014,
+      "value": 99.0,
+      "source_record_id": "622f145d-a999-85a9-906d-019e3aedff31"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2015,
+      "value": 99.0,
+      "source_record_id": "2007f171-9ae1-826f-959e-019e3aedff3a"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2016,
+      "value": 99.1,
+      "source_record_id": "1777da4b-ab77-89a2-8285-019e3aedff34"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2017,
+      "value": 99.1,
+      "source_record_id": "7d19d1d3-e1ae-8871-8fa3-019e3aedff39"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2018,
+      "value": 99.1,
+      "source_record_id": "0289853d-07b9-8d98-9f80-019e3aedff32"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2019,
+      "value": 99.0,
+      "source_record_id": "31da639d-a8ab-8a18-8c37-019e3aedff58"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2020,
+      "value": 99.1,
+      "source_record_id": "d7a5dd1a-588d-81da-97b8-019e3aedff41"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2021,
+      "value": 98.6,
+      "source_record_id": "6f5d431a-737d-87d8-8c49-019e3aedff58"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2022,
+      "value": 98.7,
+      "source_record_id": "fb81b0ac-d423-8d85-9256-019e3aedff3d"
+    },
+    {
+      "country_code": "USA",
+      "country_name": "美國",
+      "year": 2023,
+      "value": 98.8,
+      "source_record_id": "9913fe08-d3b2-84af-8415-019e3aedff59"
+    }
   ],
   "notes": [
-    "此版本控管快照只保留本次查詢到的各國最新觀測值；不是即時 API，也不是完整歷史序列。",
-    "其他國家／年份沒有列入快照時，介面顯示待查；缺值不代表服務不足。",
-    "資料觀測年份與死亡率所選年份不同時，只作為明確標年之參考，不代表所選年現況。"
+    "本快照保留WHO xMart可取得的全部國家統計年，未自行補值。",
+    "來源未收錄的國家或年份保留缺值；跨年資料只作明確標年的參考。",
+    "WHO資料列年份依來源統計年呈現，調查定義與分母仍應核對原始來源。"
   ]
 }

@@ -137,6 +137,8 @@ def initialize_database():
                     for record in indicator_records
                 ],
             )
+            from question_bank import seed_question_bank
+            seed_question_bank(connection)
     return path
 
 

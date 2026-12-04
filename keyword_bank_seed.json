@@ -1,0 +1,1821 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-04",
+  "unit": "每 1,000 名活產",
+  "range_notice": "以下區間為本站自訂的查核分類，並非 WHO 風險分級或醫院衛生評分；12 / 1,000 為 SDG 2030 目標參考。所有面向都適用，分類只調整查核措辭與呈現順序。",
+  "coverage_notice": "各題以 100% 完整覆蓋作本站查核參考，並非 WHO 統一評分門檻。百分比的分母與指標定義各異，不能互換；國家覆蓋率不代表每間醫院的品質，也不能證明死亡原因。",
+  "bands": [
+    {
+      "id": "under5",
+      "label": "0 至低於 5",
+      "min": 0,
+      "max": 5,
+      "min_inclusive": true,
+      "max_inclusive": false,
+      "lead": "持續監測品質與未被服務涵蓋的群體",
+      "order": [
+        "quality-equity",
+        "preterm-care",
+        "postnatal-follow-up"
+      ]
+    },
+    {
+      "id": "to12",
+      "label": "5 至 12（含 12）",
+      "min": 5,
+      "max": 12,
+      "min_inclusive": true,
+      "max_inclusive": true,
+      "lead": "查核照護覆蓋及服務銜接",
+      "order": [
+        "postnatal-follow-up",
+        "birth-readiness",
+        "referral-access"
+      ]
+    },
+    {
+      "id": "to20",
+      "label": "高於 12 至 20（含 20）",
+      "min": 12,
+      "max": 20,
+      "min_inclusive": false,
+      "max_inclusive": true,
+      "lead": "安排基本照護與品質的跨面向盤點",
+      "order": [
+        "birth-readiness",
+        "hand-hygiene",
+        "postnatal-follow-up"
+      ]
+    },
+    {
+      "id": "over20",
+      "label": "高於 20",
+      "min": 20,
+      "max": null,
+      "min_inclusive": false,
+      "max_inclusive": false,
+      "lead": "整合分娩、機構衛生與轉診資料查證服務瓶頸",
+      "order": [
+        "water",
+        "hand-hygiene",
+        "birth-readiness",
+        "referral-access"
+      ]
+    }
+  ],
+  "sources": {
+    "wash": {
+      "title": "WHO／UNICEF JMP：醫療機構 WASH 服務定義",
+      "url": "https://washdata.org/topics/health-care-facilities"
+    },
+    "newborn": {
+      "title": "WHO：新生兒死亡與基本照護",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality"
+    },
+    "postnatal": {
+      "title": "WHO：產後照護指引（2022）",
+      "url": "https://iris.who.int/bitstream/handle/10665/352658/9789240045989eng.pdf?sequence=1"
+    },
+    "preterm": {
+      "title": "WHO：早產或低出生體重兒照護",
+      "url": "https://www.who.int/publications/i/item/9789240058262"
+    },
+    "quality": {
+      "title": "WHO：醫療機構母嬰照護品質標準",
+      "url": "https://www.who.int/publications/i/item/9789241511216"
+    }
+  },
+  "topics": [
+    {
+      "id": "water",
+      "title": "醫院清潔用水",
+      "keywords": [
+        "清潔用水",
+        "醫院衛生",
+        "供水",
+        "WASH"
+      ],
+      "source_ids": [
+        "wash"
+      ],
+      "questions": [
+        {
+          "id": "water-basic",
+          "prompt": "院內是否具備可用的基本供水服務？",
+          "keywords": [
+            "基本供水",
+            "院內水源"
+          ],
+          "metric": {
+            "id": "water_basic_pct",
+            "name": "具備基本供水服務的醫療機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "查核未覆蓋機構的供水設施與維修責任，依當地規範改善供水。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "water-continuity",
+          "prompt": "產房和產後區是否能持續取得用水？",
+          "keywords": [
+            "供水中斷",
+            "備援用水"
+          ],
+          "metric": {
+            "id": "water_continuity_pct",
+            "name": "可持續取得用水的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "盤點停水時段與備援安排，優先處理查證有中斷的服務點。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "water-monitoring",
+          "prompt": "是否依當地規範監測用水安全？",
+          "keywords": [
+            "水質監測",
+            "異常通報"
+          ],
+          "metric": {
+            "id": "water_monitoring_pct",
+            "name": "依當地規範完成用水監測的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "建立檢查、異常通報與改善追蹤紀錄。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "hand-hygiene",
+      "title": "手部衛生與感染預防",
+      "keywords": [
+        "洗手",
+        "手部衛生",
+        "感染控制",
+        "醫院衛生"
+      ],
+      "source_ids": [
+        "wash",
+        "newborn"
+      ],
+      "questions": [
+        {
+          "id": "hygiene-basic",
+          "prompt": "照護點與廁所是否均有可用的手部衛生設備？",
+          "keywords": [
+            "洗手設備",
+            "酒精乾洗手",
+            "肥皂"
+          ],
+          "metric": {
+            "id": "hygiene_basic_pct",
+            "name": "具備基本手部衛生服務的醫療機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "依 JMP 定義查核照護點和廁所的設備及清潔用品，補足未符合項目。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "hygiene-supply",
+          "prompt": "洗手與消毒用品是否有補充和缺貨追蹤？",
+          "keywords": [
+            "用品供應",
+            "缺貨"
+          ],
+          "metric": {
+            "id": "hygiene_supply_pct",
+            "name": "具備手部衛生用品供應與缺貨追蹤紀錄的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "建立用品補充責任與缺貨回報，追蹤改善完成情形。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "hygiene-training",
+          "prompt": "照護人員是否接受手部衛生訓練及回饋？",
+          "keywords": [
+            "人員訓練",
+            "遵從回饋"
+          ],
+          "metric": {
+            "id": "hygiene_training_pct",
+            "name": "具備手部衛生訓練與回饋機制的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視未涵蓋人員與班別，安排訓練和現場回饋。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "環境清潔與器材處理",
+      "keywords": [
+        "環境清潔",
+        "消毒",
+        "器材處理",
+        "產房"
+      ],
+      "source_ids": [
+        "wash",
+        "quality"
+      ],
+      "questions": [
+        {
+          "id": "cleaning-basic",
+          "prompt": "是否具備清潔程序且清潔人員均受訓？",
+          "keywords": [
+            "清潔程序",
+            "清潔人員"
+          ],
+          "metric": {
+            "id": "cleaning_basic_pct",
+            "name": "具備基本環境清潔服務的醫療機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "核對書面清潔程序和清潔人員訓練，補足查證的缺口。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "cleaning-record",
+          "prompt": "產房與產後區是否留有清潔責任及執行紀錄？",
+          "keywords": [
+            "產後區",
+            "清潔紀錄"
+          ],
+          "metric": {
+            "id": "cleaning_record_pct",
+            "name": "具備產房與產後區清潔紀錄的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "明訂區域責任、執行紀錄與查核回饋。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "equipment-processing",
+          "prompt": "重複使用器材是否按規範處理並留紀錄？",
+          "keywords": [
+            "器材消毒",
+            "滅菌",
+            "追溯"
+          ],
+          "metric": {
+            "id": "equipment_processing_pct",
+            "name": "完成可重複使用器材處理查核的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "由感染防治團隊依器材規範檢視處理流程、設備維護和追溯紀錄。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "sanitation-waste",
+      "title": "廁所衛生與醫療廢棄物",
+      "keywords": [
+        "廁所衛生",
+        "醫療廢棄物",
+        "感染性廢棄物",
+        "WASH"
+      ],
+      "source_ids": [
+        "wash"
+      ],
+      "questions": [
+        {
+          "id": "sanitation-basic",
+          "prompt": "是否有可用且符合基本服務定義的廁所？",
+          "keywords": [
+            "廁所",
+            "無障礙",
+            "隱私"
+          ],
+          "metric": {
+            "id": "sanitation_basic_pct",
+            "name": "具備基本衛生設施服務的醫療機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "依 JMP 定義查核可用性、隱私、員工與病人需求及無障礙安排。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "waste-basic",
+          "prompt": "尖銳物與感染性廢棄物是否安全分類處置？",
+          "keywords": [
+            "尖銳物",
+            "廢棄物分類"
+          ],
+          "metric": {
+            "id": "waste_basic_pct",
+            "name": "具備基本醫療廢棄物管理服務的醫療機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "核對分類容器及安全處理鏈，改善查證未達基本服務的環節。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "waste-training",
+          "prompt": "廢棄物處理人員是否有訓練與防護安排？",
+          "keywords": [
+            "防護用品",
+            "職業安全"
+          ],
+          "metric": {
+            "id": "waste_training_pct",
+            "name": "具備廢棄物處理人員訓練與防護安排的醫療機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視人員訓練、防護用品和意外通報程序。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "postnatal-hygiene",
+      "title": "產後衛生管理",
+      "keywords": [
+        "產後衛生",
+        "臍帶照護",
+        "家庭衛生",
+        "衛教"
+      ],
+      "source_ids": [
+        "postnatal",
+        "newborn"
+      ],
+      "questions": [
+        {
+          "id": "cord-education",
+          "prompt": "照顧者是否接受清潔臍帶與皮膚照護衛教？",
+          "keywords": [
+            "臍帶照護",
+            "皮膚照護"
+          ],
+          "metric": {
+            "id": "cord_education_pct",
+            "name": "接受臍帶與皮膚照護衛教的新生兒照顧者比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "在出院與產後接觸時提供依國家及 WHO 指引的照護衛教，確認照顧者理解。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "caregiver-hygiene",
+          "prompt": "照顧者是否接受照護前手部衛生指導？",
+          "keywords": [
+            "照顧者洗手",
+            "家庭用品"
+          ],
+          "metric": {
+            "id": "caregiver_hygiene_pct",
+            "name": "接受手部衛生指導的新生兒照顧者比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "以示範與回述確認照護前的手部衛生做法，並檢視家庭取得用品的困難。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "danger-sign-education",
+          "prompt": "家庭是否知道感染等危險徵象及求助方式？",
+          "keywords": [
+            "感染徵象",
+            "危險徵象",
+            "求助"
+          ],
+          "metric": {
+            "id": "danger_sign_education_pct",
+            "name": "接受新生兒危險徵象與求助途徑衛教的照顧者比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "補足危險徵象、聯絡窗口和就醫途徑的說明，記錄理解情形。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "postnatal-follow-up",
+      "title": "產後追蹤與出院銜接",
+      "keywords": [
+        "產後訪視",
+        "追蹤",
+        "出院管理",
+        "24 小時"
+      ],
+      "source_ids": [
+        "postnatal"
+      ],
+      "questions": [
+        {
+          "id": "postnatal-first",
+          "prompt": "是否依出生地點安排最初 24 小時的產後照護？",
+          "keywords": [
+            "24 小時",
+            "首次照護"
+          ],
+          "metric": {
+            "id": "postnatal_first_pct",
+            "name": "依出生地點完成最初24小時產後照護安排的新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視機構生產後至少24小時照護及居家生產24小時內首次接觸的安排。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "postnatal-repeat",
+          "prompt": "是否安排 48–72 小時、7–14 天及第六週的接觸？",
+          "keywords": [
+            "48–72 小時",
+            "7–14 天",
+            "第六週"
+          ],
+          "metric": {
+            "id": "postnatal_repeat_pct",
+            "name": "依WHO時程完成適用產後接觸的新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "依母嬰需求與 WHO 指引安排後續接觸，追蹤未完成者。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "discharge-handoff",
+          "prompt": "出院時是否交付追蹤計畫並銜接接收單位？",
+          "keywords": [
+            "出院追蹤",
+            "照護連續性"
+          ],
+          "metric": {
+            "id": "discharge_handoff_pct",
+            "name": "具備追蹤計畫及銜接紀錄的新生兒出院個案比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "明確記錄返診時程、接收單位和聯絡方式，追蹤銜接是否完成。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "postnatal-two-days",
+          "prompt": "新生兒是否在出生後兩天內接受產後健康檢查？",
+          "keywords": [
+            "出生後兩天內接受產後健康檢查的新生兒比例",
+            "官方條件資料"
+          ],
+          "metric": {
+            "id": "newborn_pnc_2d_pct",
+            "name": "出生後兩天內接受產後健康檢查的新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視早期產後接觸的可近性、健康檢查內容與未完成者的追蹤。",
+          "maintain": "持續檢視服務品質與地區／群體差異。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "兩天內檢查不等同24小時內接觸，也不等同完成全部產後時程；調查期間資料不當作單年數值。",
+          "source_url": "https://data.unicef.org/indicator-profiles/MNCH_PNCNB/"
+        }
+      ]
+    },
+    {
+      "id": "birth-readiness",
+      "title": "接生人員與新生兒復甦",
+      "keywords": [
+        "熟練接生",
+        "出生窒息",
+        "復甦設備",
+        "人力"
+      ],
+      "source_ids": [
+        "newborn",
+        "quality"
+      ],
+      "questions": [
+        {
+          "id": "skilled-attendance",
+          "prompt": "出生是否由熟練醫療人員接生？",
+          "keywords": [
+            "熟練接生人員",
+            "服務覆蓋"
+          ],
+          "metric": {
+            "id": "skilled_birth_pct",
+            "name": "由熟練醫療人員接生的出生比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "查核未被服務涵蓋的地區與群體，檢視接生人力、可近性及轉診安排。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "resuscitation-ready",
+          "prompt": "接生點是否備有可用的基本復甦設備？",
+          "keywords": [
+            "袋瓣罩",
+            "復甦設備"
+          ],
+          "metric": {
+            "id": "resuscitation_ready_pct",
+            "name": "具備可用基本新生兒復甦設備的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "盤點設備、功能檢查與維修安排，補足查證的設備缺口。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "resuscitation-staff",
+          "prompt": "各班別是否有具復甦能力的人員？",
+          "keywords": [
+            "復甦訓練",
+            "輪班覆蓋"
+          ],
+          "metric": {
+            "id": "resuscitation_staff_pct",
+            "name": "各班別均有具新生兒復甦能力人員的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視輪班覆蓋與訓練，安排能力演練和升級求援流程。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "facility-delivery",
+          "prompt": "出生是否在醫療機構內進行？",
+          "keywords": [
+            "在醫療機構內分娩的活產比例",
+            "官方條件資料"
+          ],
+          "metric": {
+            "id": "facility_birth_pct",
+            "name": "在醫療機構內分娩的活產比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "查核未涵蓋群體的分娩地點、就醫可近性與安全轉診需求。",
+          "maintain": "持續檢視服務品質與地區／群體差異。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "機構分娩比例不等同熟練接生比例，也不代表機構照護品質。",
+          "source_url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5580"
+        }
+      ]
+    },
+    {
+      "id": "preterm-care",
+      "title": "早產與低出生體重照護",
+      "keywords": [
+        "早產",
+        "低出生體重",
+        "袋鼠式照護",
+        "呼吸支持"
+      ],
+      "source_ids": [
+        "preterm"
+      ],
+      "questions": [
+        {
+          "id": "birth-assessment",
+          "prompt": "是否記錄胎齡、體重並辨識額外照護需求？",
+          "keywords": [
+            "胎齡",
+            "出生體重",
+            "評估"
+          ],
+          "metric": {
+            "id": "birth_assessment_pct",
+            "name": "具有胎齡出生體重與照護需求評估紀錄的新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "改善紀錄與評估銜接，讓需額外照護的新生兒及時接受合適服務。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "kangaroo-care",
+          "prompt": "適用早產或低出生體重兒是否獲得袋鼠式照護？",
+          "keywords": [
+            "袋鼠式照護",
+            "家庭支持"
+          ],
+          "metric": {
+            "id": "kangaroo_care_pct",
+            "name": "依指引獲得袋鼠式照護的適用早產或低出生體重兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "依 WHO 與國家指引檢視服務可用性、家庭支持和照護紀錄。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "small-sick-pathway",
+          "prompt": "小型或患病新生兒是否有分級照護及轉診安排？",
+          "keywords": [
+            "小型患病新生兒",
+            "分級照護"
+          ],
+          "metric": {
+            "id": "small_sick_pathway_pct",
+            "name": "具有分級照護及必要轉診安排的小型或患病新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "由專業團隊盤點餵食、保暖、呼吸支持與轉診服務的銜接。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "thermal-feeding",
+      "title": "保暖與餵養支持",
+      "keywords": [
+        "保暖",
+        "低體溫",
+        "肌膚接觸",
+        "母乳餵養"
+      ],
+      "source_ids": [
+        "newborn",
+        "postnatal"
+      ],
+      "questions": [
+        {
+          "id": "thermal-assessment",
+          "prompt": "是否評估並記錄新生兒體溫與保暖需要？",
+          "keywords": [
+            "體溫監測",
+            "保暖設備"
+          ],
+          "metric": {
+            "id": "thermal_assessment_pct",
+            "name": "具有體溫及保暖評估紀錄的新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視紀錄與保暖措施，依需求補足設備及人員指導。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "skin-contact",
+          "prompt": "適用母嬰是否獲得肌膚接觸支持？",
+          "keywords": [
+            "肌膚接觸",
+            "母嬰支持"
+          ],
+          "metric": {
+            "id": "skin_contact_pct",
+            "name": "依指引獲得肌膚接觸支持的適用新生兒比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視照護流程及記錄，對需要調整照護者提供個別支持。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "feeding-support",
+          "prompt": "家庭是否取得餵養評估及母乳支持？",
+          "keywords": [
+            "餵養評估",
+            "母乳支持"
+          ],
+          "metric": {
+            "id": "feeding_support_pct",
+            "name": "獲得餵養評估與母乳支持的新生兒家庭比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視早期餵養評估、哺乳諮詢與需要額外支持家庭的轉介。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "breastfeeding-first-hour",
+          "prompt": "是否在出生後一小時內開始母乳餵養？",
+          "keywords": [
+            "出生後一小時內開始母乳餵養比例",
+            "官方條件資料"
+          ],
+          "metric": {
+            "id": "early_breastfeeding_1h_pct",
+            "name": "出生後一小時內開始母乳餵養比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "依母嬰臨床需求檢視早期哺乳支持與需要額外協助的家庭。",
+          "maintain": "持續檢視服務品質與地區／群體差異。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "開始餵養的比例不等同母乳支持衛教覆蓋率；原始調查可能涵蓋調查前24個月的出生個案。",
+          "source_url": "https://data.unicef.org/indicator-profiles/NT_BF_EIBF/"
+        }
+      ]
+    },
+    {
+      "id": "referral-access",
+      "title": "就醫可近性與緊急轉診",
+      "keywords": [
+        "交通",
+        "緊急轉診",
+        "可近性",
+        "就醫延遲"
+      ],
+      "source_ids": [
+        "newborn",
+        "quality"
+      ],
+      "questions": [
+        {
+          "id": "referral-contact",
+          "prompt": "照護點是否有可用的轉診聯絡與接收機制？",
+          "keywords": [
+            "接收機制",
+            "聯絡窗口"
+          ],
+          "metric": {
+            "id": "referral_contact_pct",
+            "name": "具備可用新生兒轉診聯絡及接收機制的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "確認接收層級、聯絡管道與交班資訊，追蹤轉診中斷原因。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "referral-transport",
+          "prompt": "必要時是否能銜接安全的緊急運送？",
+          "keywords": [
+            "緊急運送",
+            "途中照護"
+          ],
+          "metric": {
+            "id": "referral_transport_pct",
+            "name": "有適用新生兒緊急運送銜接安排的分娩照護機構比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "盤點運送協調、人員和途中照護安排，依地方規範處理查證的瓶頸。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "access-review",
+          "prompt": "是否檢視家庭因費用、距離或服務資訊而延遲求助？",
+          "keywords": [
+            "費用障礙",
+            "距離",
+            "服務資訊"
+          ],
+          "metric": {
+            "id": "access_review_pct",
+            "name": "完成新生兒就醫障礙檢視的服務區域比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "按地區蒐集就醫障礙，與社區及轉診單位制定可追蹤的改善安排。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    },
+    {
+      "id": "antenatal-risk",
+      "title": "產前風險與母嬰銜接",
+      "keywords": [
+        "產前照護",
+        "高風險妊娠",
+        "母嬰銜接"
+      ],
+      "source_ids": [
+        "newborn",
+        "quality"
+      ],
+      "questions": [
+        {
+          "id": "antenatal-link",
+          "prompt": "孕期照護是否與分娩及新生兒照護資訊銜接？",
+          "keywords": [
+            "孕期資訊",
+            "照護交班"
+          ],
+          "metric": {
+            "id": "antenatal_link_pct",
+            "name": "具備孕期分娩與新生兒照護資訊銜接紀錄的個案比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視交班欄位和接收流程，補足與新生兒照護有關的資訊。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "risk-referral",
+          "prompt": "高風險妊娠是否依指引評估並安排適當生產地點？",
+          "keywords": [
+            "風險評估",
+            "生產地點"
+          ],
+          "metric": {
+            "id": "risk_referral_pct",
+            "name": "依指引完成生產地點及照護安排的高風險妊娠個案比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "由產科與新生兒團隊核對風險評估、接收能力和必要轉介。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "family-preparation",
+          "prompt": "家庭是否有生產、求助和新生兒照護準備？",
+          "keywords": [
+            "家庭準備",
+            "健康識能"
+          ],
+          "metric": {
+            "id": "family_preparation_pct",
+            "name": "具備生產求助與新生兒照護準備紀錄的適用孕期家庭比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "提供可理解的準備資訊，確認家庭知道服務地點及聯絡方式。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "antenatal-four-visits",
+          "prompt": "是否至少接受四次產前照護？",
+          "keywords": [
+            "至少四次產前照護覆蓋比例",
+            "官方條件資料"
+          ],
+          "metric": {
+            "id": "antenatal_4plus_pct",
+            "name": "至少四次產前照護覆蓋比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "檢視未完成產前照護的群體與就醫障礙，再依現行國家及 WHO 指引評估照護內容。",
+          "maintain": "持續檢視服務品質與地區／群體差異。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "此為歷史四次產前照護指標，不等同現行八次接觸、風險評估或照護品質；五次、六次、七次或地區資料不混入。",
+          "source_url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/80"
+        }
+      ]
+    },
+    {
+      "id": "quality-equity",
+      "title": "照護品質、資料與公平",
+      "keywords": [
+        "死亡檢討",
+        "資料品質",
+        "地區差異",
+        "健康不平等"
+      ],
+      "source_ids": [
+        "quality",
+        "newborn"
+      ],
+      "questions": [
+        {
+          "id": "death-review",
+          "prompt": "新生兒死亡個案是否進行不究責的照護檢討？",
+          "keywords": [
+            "死亡個案檢討",
+            "改善追蹤"
+          ],
+          "metric": {
+            "id": "death_review_pct",
+            "name": "完成照護檢討的新生兒死亡個案比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "依地方機制進行尊重家屬的檢討，指定改善責任與期限。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "data-completeness",
+          "prompt": "出生、死亡及重要照護資料是否完整？",
+          "keywords": [
+            "出生死亡登記",
+            "資料完整"
+          ],
+          "metric": {
+            "id": "data_completeness_pct",
+            "name": "具備完整必要欄位的新生兒出生死亡及照護紀錄比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "核對登記與資料流，追蹤缺漏及分類不一致的項目。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        },
+        {
+          "id": "equity-analysis",
+          "prompt": "是否按地區及可用群體資料檢視照護差異？",
+          "keywords": [
+            "分層分析",
+            "公平可近性"
+          ],
+          "metric": {
+            "id": "equity_analysis_pct",
+            "name": "完成新生兒服務分層分析的服務區域比例",
+            "unit": "%",
+            "reference_value": 100
+          },
+          "action": "比較可取得的分層覆蓋資料，針對查證未被服務涵蓋的群體制定措施。",
+          "maintain": "持續監測服務品質與群體差異，並核對指標分母、定義及資料完整度。",
+          "pending": "本次官方來源未收錄可配對的相同定義資料；缺值不能用來判定服務不足。",
+          "scope_note": "僅配對具國家代表性的相同定義資料；醫療機構整體指標不等同新生兒病房專屬結果。"
+        }
+      ]
+    }
+  ],
+  "context_metrics": {
+    "low_birthweight_pct": {
+      "name": "低出生體重比例（活產體重低於2,500克）",
+      "unit": "%",
+      "interpretation": "疾病負擔／出生結果指標，不作100%服務覆蓋比較。"
+    },
+    "preterm_birth_rate": {
+      "name": "早產比例（未滿37個完整孕週的活產）",
+      "unit": "%",
+      "interpretation": "疾病負擔／出生結果指標，不作100%服務覆蓋比較。"
+    },
+    "low_birthweight_known_weight_pct": {
+      "name": "低出生體重比例（已知出生體重的活產為分母）",
+      "unit": "%",
+      "interpretation": "依原始分母與適用範圍判讀，不替代其他照護指標。"
+    },
+    "preterm_birth_known_gestation_pct": {
+      "name": "早產比例（已知妊娠週數的活產為分母）",
+      "unit": "%",
+      "interpretation": "依原始分母與適用範圍判讀，不替代其他照護指標。"
+    },
+    "physician_midwife_attendance_pct": {
+      "name": "醫師或助產士接生的活產比例（職別分類）",
+      "unit": "%",
+      "interpretation": "依原始分母與適用範圍判讀，不替代其他照護指標。"
+    },
+    "immediate_skin_to_skin_pct": {
+      "name": "香港生產醫院：出生後5分鐘內開始、不中斷至少1小時或至首次哺乳結束的肌膚接觸比例",
+      "unit": "%",
+      "interpretation": "依原始分母與適用範圍判讀，不替代其他照護指標。"
+    },
+    "breastfeeding_at_hospital_discharge_pct": {
+      "name": "香港生產醫院：出院前全母乳或主要母乳餵養比例",
+      "unit": "%",
+      "interpretation": "依原始分母與適用範圍判讀，不替代其他照護指標。"
+    },
+    "exclusive_breastfeeding_during_hospital_stay_pct": {
+      "name": "香港生產醫院：出生至出院期間純母乳餵養比例",
+      "unit": "%",
+      "interpretation": "依原始分母與適用範圍判讀，不替代其他照護指標。"
+    }
+  },
+  "data_coverage": {
+    "snapshot_date": "2026-12-04",
+    "record_count": 1269,
+    "country_count": 18,
+    "country_total": 18,
+    "indicator_count": 16,
+    "condition_record_count": 1009,
+    "skilled_birth_record_count": 260,
+    "note": "完整匯入本次已核實來源可取得的資料；不代表每國每年每個條件都有數值。無可比指標保留缺值；正式估計與調查期間已分開標示。",
+    "countries": [
+      {
+        "country_code": "AUS",
+        "country_name": "澳洲",
+        "record_count": 86,
+        "indicator_count": 4,
+        "first_year": 1991,
+        "last_year": 2023,
+        "available_years": [
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "indicators": {
+          "facility_birth_pct": 30,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 24
+        }
+      },
+      {
+        "country_code": "AUT",
+        "country_name": "奧地利",
+        "record_count": 83,
+        "indicator_count": 4,
+        "first_year": 1996,
+        "last_year": 2024,
+        "available_years": [
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2024
+        ],
+        "indicators": {
+          "facility_birth_pct": 27,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 24
+        }
+      },
+      {
+        "country_code": "BEL",
+        "country_name": "比利時",
+        "record_count": 32,
+        "indicator_count": 2,
+        "first_year": 2000,
+        "last_year": 2020,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "indicators": {
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11
+        }
+      },
+      {
+        "country_code": "CAN",
+        "country_name": "加拿大",
+        "record_count": 88,
+        "indicator_count": 4,
+        "first_year": 1991,
+        "last_year": 2023,
+        "available_years": [
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "indicators": {
+          "facility_birth_pct": 32,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 24
+        }
+      },
+      {
+        "country_code": "DNK",
+        "country_name": "丹麥",
+        "record_count": 81,
+        "indicator_count": 4,
+        "first_year": 1997,
+        "last_year": 2024,
+        "available_years": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "indicators": {
+          "facility_birth_pct": 25,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 24
+        }
+      },
+      {
+        "country_code": "FRA",
+        "country_name": "法國",
+        "record_count": 72,
+        "indicator_count": 4,
+        "first_year": 2000,
+        "last_year": 2023,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "indicators": {
+          "facility_birth_pct": 20,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 20
+        }
+      },
+      {
+        "country_code": "DEU",
+        "country_name": "德國",
+        "record_count": 78,
+        "indicator_count": 4,
+        "first_year": 1999,
+        "last_year": 2023,
+        "available_years": [
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2023
+        ],
+        "indicators": {
+          "facility_birth_pct": 23,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 23
+        }
+      },
+      {
+        "country_code": "GRC",
+        "country_name": "希臘",
+        "record_count": 56,
+        "indicator_count": 3,
+        "first_year": 2000,
+        "last_year": 2023,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "indicators": {
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 24
+        }
+      },
+      {
+        "country_code": "ITA",
+        "country_name": "義大利",
+        "record_count": 91,
+        "indicator_count": 6,
+        "first_year": 2000,
+        "last_year": 2023,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "indicators": {
+          "facility_birth_pct": 19,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "waste_basic_pct": 9,
+          "water_basic_pct": 9,
+          "skilled_birth_pct": 22
+        }
+      },
+      {
+        "country_code": "JPN",
+        "country_name": "日本",
+        "record_count": 105,
+        "indicator_count": 5,
+        "first_year": 1990,
+        "last_year": 2025,
+        "available_years": [
+          1990,
+          1995,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "indicators": {
+          "facility_birth_pct": 24,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "water_basic_pct": 26,
+          "skilled_birth_pct": 23
+        }
+      },
+      {
+        "country_code": "PRK",
+        "country_name": "北韓",
+        "record_count": 46,
+        "indicator_count": 7,
+        "first_year": 2000,
+        "last_year": 2020,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "indicators": {
+          "antenatal_4plus_pct": 4,
+          "early_breastfeeding_1h_pct": 3,
+          "facility_birth_pct": 2,
+          "low_birthweight_pct": 21,
+          "newborn_pnc_2d_pct": 1,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 4
+        }
+      },
+      {
+        "country_code": "KOR",
+        "country_name": "南韓",
+        "record_count": 49,
+        "indicator_count": 4,
+        "first_year": 1991,
+        "last_year": 2024,
+        "available_years": [
+          1991,
+          1994,
+          1997,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2024
+        ],
+        "indicators": {
+          "facility_birth_pct": 10,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 7
+        }
+      },
+      {
+        "country_code": "CHN",
+        "country_name": "中國大陸",
+        "record_count": 102,
+        "indicator_count": 8,
+        "first_year": 1990,
+        "last_year": 2022,
+        "available_years": [
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022
+        ],
+        "indicators": {
+          "antenatal_4plus_pct": 2,
+          "early_breastfeeding_1h_pct": 2,
+          "facility_birth_pct": 31,
+          "hygiene_basic_pct": 9,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "water_basic_pct": 9,
+          "skilled_birth_pct": 17
+        }
+      },
+      {
+        "country_code": "TWN",
+        "country_name": "台灣地區",
+        "record_count": 67,
+        "indicator_count": 4,
+        "first_year": 2004,
+        "last_year": 2025,
+        "available_years": [
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "indicators": {
+          "facility_birth_pct": 1,
+          "low_birthweight_pct": 22,
+          "physician_midwife_attendance_pct": 22,
+          "preterm_birth_rate": 22
+        }
+      },
+      {
+        "country_code": "HKG",
+        "country_name": "香港",
+        "record_count": 63,
+        "indicator_count": 5,
+        "first_year": 2000,
+        "last_year": 2025,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "indicators": {
+          "breastfeeding_at_hospital_discharge_pct": 11,
+          "exclusive_breastfeeding_during_hospital_stay_pct": 4,
+          "immediate_skin_to_skin_pct": 8,
+          "low_birthweight_pct": 14,
+          "waste_basic_pct": 26
+        }
+      },
+      {
+        "country_code": "MAC",
+        "country_name": "澳門",
+        "record_count": 25,
+        "indicator_count": 3,
+        "first_year": 2010,
+        "last_year": 2024,
+        "available_years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "indicators": {
+          "facility_birth_pct": 5,
+          "low_birthweight_known_weight_pct": 15,
+          "preterm_birth_known_gestation_pct": 5
+        }
+      },
+      {
+        "country_code": "GBR",
+        "country_name": "英國",
+        "record_count": 32,
+        "indicator_count": 2,
+        "first_year": 2000,
+        "last_year": 2020,
+        "available_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "indicators": {
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11
+        }
+      },
+      {
+        "country_code": "USA",
+        "country_name": "美國",
+        "record_count": 113,
+        "indicator_count": 5,
+        "first_year": 1990,
+        "last_year": 2023,
+        "available_years": [
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "indicators": {
+          "antenatal_4plus_pct": 24,
+          "facility_birth_pct": 33,
+          "low_birthweight_pct": 21,
+          "preterm_birth_rate": 11,
+          "skilled_birth_pct": 24
+        }
+      }
+    ]
+  }
+}
