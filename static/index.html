@@ -2,12 +2,29 @@
 <header class="hero"><h1>新生兒死亡率管理系統</h1><p>WHO 官方估計值（SDG 3.2.2）：每 1,000 名活產中，出生後 28 天內死亡的人數</p></header>
 <main class="wrap">
 <aside class="panel side"><h2>查詢條件</h2>
+<div class="trend-filters">
 <label class="t" for="dd">國家／地區</label>
 <div class="dd" id="ddw"><button class="btn dbtn" id="dd" aria-haspopup="true" aria-expanded="false"><span id="ddt">選擇地區</span><span>▾</span></button>
 <div class="ddp" id="ddp" hidden><input id="q" type="search" placeholder="搜尋國家／地區" aria-label="搜尋國家／地區"><div class="clist" id="clist"></div>
 <div class="row"><button class="btn" id="all">全選</button><button class="btn" id="none">清除</button></div></div></div>
 <label class="t">年份範圍</label><div class="range"><select id="from" aria-label="起始年份"></select><select id="to" aria-label="結束年份"></select></div>
-<p class="note" id="status" aria-live="polite">載入中…</p></aside>
+<p class="note" id="status" aria-live="polite">載入中…</p>
+</div>
+<div class="rec-filters">
+<label class="t" for="rec-country">國家／地區</label>
+<select id="rec-country" aria-label="改善方向國家／地區"><option value="">未選擇</option></select>
+<label class="t" for="rec-year">年份</label>
+<select id="rec-year" aria-label="改善方向年份" disabled><option value="">未選擇</option></select>
+<div class="rec-metric" id="rec-metric-context" aria-live="polite">
+<span class="rec-metric-label" id="rec-metric-label">新生兒死亡率</span>
+<strong id="rec-rate">—</strong>
+<span class="rec-unit">每 1,000 名活產</span>
+<p id="rec-ci">選擇國家和年份後顯示指標。</p>
+<p class="rec-target" id="rec-target">SDG 2030 參考值：12 / 1,000<br>尚未選擇國家與年份</p>
+</div>
+<p class="note" id="rec-source-note">尚未選擇國家與年份；右側建議可先瀏覽。</p>
+</div>
+</aside>
 <section class="panel"><div class="tabs" role="tablist"><button class="btn" role="tab" data-tab="chart" aria-selected="true">趨勢圖</button><button class="btn" role="tab" data-tab="rank" aria-selected="false">單年排名</button><button class="btn" role="tab" data-tab="table" aria-selected="false">資料表</button><button class="btn" role="tab" data-tab="recommendations" aria-selected="false">改善方向</button><span class="sp"></span><button class="btn" id="csv">下載 CSV</button></div>
 <div class="body" id="view"><div class="empty">載入中…</div></div></section>
 </main>

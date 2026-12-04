@@ -4,7 +4,7 @@
 const $ = id => document.getElementById(id);
 const state = {
   meta: null, sel: new Set(), from: 0, to: 0, tab: 'chart', asc: false, rankYear: 0,
-  recCode: '', recYear: 0, recQuery: ''
+  recCode: '', recYear: '', recQuery: ''
 };
 const cache = new Map();   // 資料是靜態的，同一個網址只抓一次
 let token = 0;             // 避免快速切換時舊回應蓋掉新畫面
@@ -54,15 +54,14 @@ async function render() {
   try {
     let html, after = () => {};
     if (state.tab === 'recommendations') {
-      const url = `/api/recommendations?code=${encodeURIComponent(state.recCode)}&year=${state.recYear}`;
+      const url = state.recCode && state.recYear
+        ? `/api/recommendations?code=${encodeURIComponent(state.recCode)}&year=${state.recYear}`
+        : '/api/recommendations';
       const d = await getJSON(url);
       if (my !== token) return;
-      if (view.querySelector('#rec-country')) {
-        updateRecommendationContext(d);
-      } else {
-        view.innerHTML = recommendationsHTML(d);
-        bindRecommendationEvents(d);
-      }
+      view.innerHTML = recommendationsHTML(d);
+      bindRecommendationEvents(d);
+      updateRecommendationContext(d);
       return;
     } else if (state.tab === 'chart') {
       const d = await getJSON('/api/series?' + query());
@@ -209,6 +208,7 @@ function recommendationCards(items, query) {
     <h3>${escapeHTML(item.title)}</h3>
     <p>${escapeHTML(item.summary)}</p>
     <div class="rec-keywords" aria-label="改善關鍵詞">${item.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
+    ${recommendationEvidenceHTML(item.evidence)}
     <h4>建議行動</h4>
     <ul>${item.actions.map(action => `<li>${escapeHTML(action)}</li>`).join('')}</ul>
     <div class="rec-indicators"><strong>可搭配查證的在地指標</strong><ul>${item.indicators.map(indicator => `<li>${escapeHTML(indicator)}</li>`).join('')}</ul></div>
@@ -216,65 +216,110 @@ function recommendationCards(items, query) {
   </article>`).join('');
 }
 
+function evidenceStatusClass(status) {
+  if (status === 'same_year') return 'same-year';
+  if (status === 'reference_year') return 'reference-year';
+  if (status === 'pending') return 'pending';
+  return 'unselected';
+}
+
+function recommendationEvidenceHTML(evidence) {
+  if (!evidence?.length) return '';
+  if (evidence.every(item => item.status === 'unselected')) {
+    return '<div class="rec-evidence"><strong>WHO 國家／年份資料</strong><p>選擇國家與年份後，顯示此方向可配對的資料；目前尚未選擇。</p></div>';
+  }
+  return `<section class="rec-evidence" aria-label="WHO 國家指標情境">
+    <h4>國家／年份證據</h4>
+    ${evidence.map(item => {
+      const observation = item.observation;
+      const value = observation
+        ? `<p class="evidence-value"><strong>${escapeHTML(observation.indicator_name)}：</strong>${escapeHTML(observation.value)}${escapeHTML(observation.unit)} <span>（${escapeHTML(observation.observed_year)}）</span></p>`
+        : '';
+      const source = observation
+        ? `<p class="evidence-source"><a href="${escapeHTML(observation.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(observation.source_title)}</a> · 快照 ${escapeHTML(observation.retrieved_at)}</p>`
+        : '';
+      const definition = observation
+        ? `<details><summary>指標定義與限制</summary><p>${escapeHTML(observation.definition)}</p></details>`
+        : '';
+      return `<div class="evidence-item">
+        <div class="evidence-heading"><strong>${escapeHTML(item.label)}</strong><span class="evidence-badge ${evidenceStatusClass(item.status)}">${escapeHTML(item.status_label)}</span></div>
+        ${value}<p>${escapeHTML(item.analysis)}</p>${source}${definition}
+      </div>`;
+    }).join('')}
+  </section>`;
+}
+
+function evidenceSummaryHTML(data) {
+  const selected = data.country && data.year;
+  const dimensions = data.evidence_dimensions || [];
+  const snapshot = data.country_indicator_snapshot;
+  const badges = dimensions.map(item => `<span class="dimension-status"><span>${escapeHTML(item.label)}</span><b class="evidence-badge ${evidenceStatusClass(item.status)}">${escapeHTML(item.status_label)}</b></span>`).join('');
+  const selectionText = selected
+    ? `目前選擇：${escapeHTML(data.country.name)}・${escapeHTML(data.year)}。只有觀測年份相同才標示「同年資料支持」；其他年份會標示實際資料年。`
+    : '選擇國家與年份後，系統會配對 WHO 可取得的國家指標；資料缺漏會標示「待查」，不會當作照護不足。';
+  const source = snapshot
+    ? `<p class="evidence-snapshot">資料快照：${escapeHTML(snapshot.snapshot_date)} · ${escapeHTML(snapshot.record_count)} 筆觀測／${escapeHTML(snapshot.country_count)} 個國家 · <a href="${escapeHTML(snapshot.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(snapshot.source_title)}</a></p>`
+    : '';
+  return `<section class="rec-context" aria-live="polite">
+    <h3>WHO 國家／年份指標情境</h3>
+    <p>${selectionText}</p>
+    <div class="dimension-statuses">${badges}</div>
+    ${source}
+    <p class="note">國家層級資料可能未涵蓋地區或群體差異，也不能單獨判斷死亡原因；目前僅納入本快照已核實的熟練醫療人員接生比例，其餘面向待查。</p>
+  </section>`;
+}
+
 function recommendationsHTML(data) {
-  const region = regions().find(item => item.code === state.recCode);
-  const availableYears = region?.data_years || [];
-  const yearOptions = recommendationYearOptions(availableYears);
-  const countryOptions = regions().map(item => `<option value="${escapeHTML(item.code)}" ${item.code === state.recCode ? 'selected' : ''}>${escapeHTML(item.name)}${item.data_years.length ? '' : '（無指標資料）'}</option>`).join('');
   const matchCount = matchingRecommendations(data.recommendations, state.recQuery).length;
   const countText = state.recQuery ? `找到 ${matchCount} 個改善方向` : `共 ${matchCount} 個改善方向`;
 
-  return `<div class="rec-layout">
-    <aside class="rec-context panel">
-      <div class="rec-context-heading"><h2>選擇國家與年份</h2><p class="note">建議關鍵詞跨國家、跨年份共用。</p></div>
-      <label class="t" for="rec-country">國家／地區</label>
-      <select id="rec-country">${countryOptions}</select>
-      <label class="t" for="rec-year">年份</label>
-      <select id="rec-year" ${availableYears.length ? '' : 'disabled'}>${yearOptions}</select>
-      ${recommendationContextHTML(data)}
-    </aside>
-    <section class="rec-results">
+  return `<section class="rec-results">
       <div class="rec-intro"><h2>建議改善方向</h2><p>${escapeHTML(data.notice)}</p></div>
+      ${evidenceSummaryHTML(data)}
       <label class="t" for="rec-search">搜尋關鍵詞</label>
       <input id="rec-search" type="search" value="${escapeHTML(state.recQuery)}" placeholder="例如：早產、感染、產後訪視" aria-label="搜尋改善方向與關鍵詞">
       <p class="rec-count" id="rec-count" aria-live="polite">${countText}</p>
       <div class="rec-list" id="rec-list">${recommendationCards(data.recommendations, state.recQuery)}</div>
       <p class="note">本頁提供政策與服務改善方向，不是臨床診斷或個別醫療建議。實際優先次序應依當地死因與照護覆蓋資料決定。</p>
-    </section>
-  </div>`;
+    </section>`;
 }
 
 function recommendationYearOptions(years) {
-  return years.length
-    ? years.slice().reverse().map(year => `<option value="${year}" ${year === state.recYear ? 'selected' : ''}>${year}</option>`).join('')
-    : `<option value="${state.recYear}" selected>此地區無指標資料</option>`;
-}
-
-function recommendationContextHTML(data) {
-  const indicator = data.indicator;
-  const value = indicator.value == null ? '—' : fmt(indicator.value);
-  const ci = indicator.ci ? `95% 不確定區間 ${fmt(indicator.ci[0])}–${fmt(indicator.ci[1])}` : '此資料沒有不確定區間';
-  const targetText = data.comparison === 'at_or_below' ? '不高於目標參考值' : data.comparison === 'above' ? '高於目標參考值' : '此年無可用觀測值';
-  return `<div class="rec-metric">
-    <span class="rec-metric-label" id="rec-metric-label">新生兒死亡率・${data.year}</span>
-    <strong id="rec-rate">${value}</strong>
-    <span class="rec-unit">每 1,000 名活產</span>
-    <p id="rec-ci">${ci}</p>
-    <p class="rec-target" id="rec-target">SDG 2030 參考值：${data.target.value} / 1,000<br>${targetText}</p>
-  </div>
-  <p class="note" id="rec-source-note">${escapeHTML(indicator.source_note)}</p>`;
+  const placeholder = `<option value="" ${state.recYear === '' ? 'selected' : ''}>未選擇</option>`;
+  return placeholder + years.slice().reverse()
+    .map(year => `<option value="${year}" ${String(year) === String(state.recYear) ? 'selected' : ''}>${year}</option>`).join('');
 }
 
 function updateRecommendationContext(data) {
   const indicator = data.indicator;
-  const targetText = data.comparison === 'at_or_below' ? '不高於目標參考值' : data.comparison === 'above' ? '高於目標參考值' : '此年無可用觀測值';
-  $('rec-metric-label').textContent = `新生兒死亡率・${data.year}`;
-  $('rec-rate').textContent = indicator.value == null ? '—' : fmt(indicator.value);
-  $('rec-ci').textContent = indicator.ci
-    ? `95% 不確定區間 ${fmt(indicator.ci[0])}–${fmt(indicator.ci[1])}`
-    : '此資料沒有不確定區間';
+  const selected = regions().find(item => item.code === state.recCode);
+  const hasYear = Boolean(state.recCode && state.recYear);
+  const targetText = !hasYear ? '選擇國家與年份後顯示比較'
+    : data.comparison === 'at_or_below' ? '不高於目標參考值'
+    : data.comparison === 'above' ? '高於目標參考值' : '此年無可用觀測值';
+  $('rec-metric-label').textContent = state.recYear
+    ? `新生兒死亡率・${state.recYear}` : '新生兒死亡率';
+  $('rec-rate').textContent = hasYear && indicator.value != null ? fmt(indicator.value) : '—';
+  $('rec-ci').textContent = hasYear
+    ? indicator.ci
+      ? `95% 不確定區間 ${fmt(indicator.ci[0])}–${fmt(indicator.ci[1])}`
+      : '此資料沒有不確定區間'
+    : !state.recCode ? '選擇國家和年份後顯示指標。'
+    : selected?.data_years.length ? `已選擇${selected.name}，請選擇年份。`
+    : `${selected?.name || '此地區'}沒有可用指標資料。`;
   $('rec-target').innerHTML = `SDG 2030 參考值：${data.target.value} / 1,000<br>${targetText}`;
-  $('rec-source-note').textContent = indicator.source_note;
+  $('rec-source-note').textContent = hasYear ? indicator.source_note
+    : !state.recCode ? '尚未選擇國家與年份；右側建議可先瀏覽。'
+    : selected?.data_years.length ? `已選擇${selected.name}；選擇年份後顯示死亡率資料。`
+    : `${selected?.name || '此地區'}無指標資料；仍可參考通用建議。`;
+}
+
+function drawRecommendationControls() {
+  const countryOptions = ['<option value="">未選擇</option>']
+    .concat(regions().map(item => `<option value="${escapeHTML(item.code)}">${escapeHTML(item.name)}${item.data_years.length ? '' : '（無指標資料）'}</option>`));
+  $('rec-country').innerHTML = countryOptions.join('');
+  $('rec-country').value = state.recCode;
+  updateRecommendationYearOptions();
 }
 
 function updateRecommendationYearOptions() {
@@ -282,29 +327,36 @@ function updateRecommendationYearOptions() {
   const availableYears = selected?.data_years || [];
   const select = $('rec-year');
   if (!select) return;
-  select.disabled = availableYears.length === 0;
+  select.disabled = !state.recCode || availableYears.length === 0;
   select.innerHTML = recommendationYearOptions(availableYears);
+  select.value = state.recYear;
 }
 
 function markRecommendationContextLoading() {
-  $('rec-metric-label').textContent = `新生兒死亡率・${state.recYear}`;
-  $('rec-rate').textContent = '…';
-  $('rec-ci').textContent = '正在載入所選年份資料…';
-  $('rec-target').textContent = 'SDG 2030 參考值：12 / 1,000';
-  $('rec-source-note').textContent = '正在載入所選國家／年份資料…';
+  const selected = regions().find(item => item.code === state.recCode);
+  $('rec-metric-label').textContent = state.recYear ? `新生兒死亡率・${state.recYear}` : '新生兒死亡率';
+  $('rec-rate').textContent = '—';
+  $('rec-ci').textContent = state.recYear ? '正在載入所選年份資料…'
+    : !state.recCode ? '選擇國家和年份後顯示指標。'
+    : selected?.data_years.length ? `已選擇${selected.name}，請選擇年份。`
+    : `${selected?.name || '此地區'}沒有可用指標資料。`;
+  $('rec-target').innerHTML = 'SDG 2030 參考值：12 / 1,000<br>選擇國家與年份後顯示比較';
+  $('rec-source-note').textContent = state.recYear ? '正在載入所選國家／年份資料…'
+    : !state.recCode ? '尚未選擇國家與年份；右側建議可先瀏覽。'
+    : selected?.data_years.length ? `已選擇${selected.name}；選擇年份後顯示死亡率資料。`
+    : `${selected?.name || '此地區'}無指標資料；仍可參考通用建議。`;
 }
 
 function bindRecommendationEvents(data) {
   $('rec-country').onchange = event => {
     state.recCode = event.target.value;
-    const selected = regions().find(item => item.code === state.recCode);
-    state.recYear = selected?.data_years.slice(-1)[0] ?? state.meta.rank_year;
+    state.recYear = '';
     updateRecommendationYearOptions();
     markRecommendationContextLoading();
     render();
   };
   $('rec-year').onchange = event => {
-    state.recYear = +event.target.value;
+    state.recYear = event.target.value;
     markRecommendationContextLoading();
     render();
   };
@@ -353,12 +405,12 @@ async function init() {
   }
   const ys = state.meta.years;
   state.from = ys[0]; state.to = ys[ys.length - 1]; state.rankYear = state.meta.rank_year;
-  const firstDataRegion = regions().find(region => region.data_years.length);
-  state.recCode = firstDataRegion?.code ?? regions()[0]?.code ?? '';
-  state.recYear = firstDataRegion?.data_years.slice(-1)[0] ?? state.meta.rank_year;
+  state.recCode = '';
+  state.recYear = '';
   for (const id of ['from', 'to']) $(id).innerHTML = ys.map(y => `<option>${y}</option>`).join('');
   $('from').value = state.from; $('to').value = state.to;
   $('status').textContent = state.meta.status;
+  drawRecommendationControls();
   bindEvents(); drawList(); render();
 }
 init();
